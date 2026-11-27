@@ -97,10 +97,21 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: padding 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* The frost lives on a pseudo-element: a backdrop-filter set on
+   .site-top itself would make the header the containing block for
+   fixed descendants, shrinking the mobile menu (fixed, inset 0)
+   to the bar's own box. */
+.site-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(255, 255, 255, 0.82);
   -webkit-backdrop-filter: blur(18px) saturate(1.8);
   backdrop-filter: blur(18px) saturate(1.8);
-  transition: padding 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* Scrolled: the bar tightens (zen.js toggles .is-shrunk with
