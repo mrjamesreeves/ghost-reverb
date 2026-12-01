@@ -590,6 +590,16 @@ blockquote strong {
   display: block;
 }
 
+.tag-hash-mr-50 .mr-hero-eyebrow::after {
+  content: "Earl Carlson Edition";
+  display: block;
+}
+
+.tag-hash-mr-52 .mr-hero-eyebrow::after {
+  content: "Michael Donaldson Edition";
+  display: block;
+}
+
 .tag-hash-mr-54 .mr-hero-eyebrow::after {
   content: "Oliver Farshi Edition";
   display: block;
