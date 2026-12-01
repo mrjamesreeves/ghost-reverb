@@ -338,8 +338,16 @@ body.menu-open .nav-burger span:last-child {
   width: 100%;
 }
 
-.post:not(.post--page):not(.tag-art-diary) .post-image img {
+.post:not(.post--page):not(.tag-art-diary):not(.tag-old-mixtapes) .post-image img {
   aspect-ratio: 900 / 577;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Old mixtapes keep their square cover art: 1:1 instead of the
+   landscape crop. */
+.tag-old-mixtapes .post-image img {
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
 }
@@ -576,8 +584,24 @@ blockquote strong {
 
 /* MR56 "4:56 AM": second eyebrow line + text block dropped to match
    the episode artwork. */
+
+.tag-hash-mr-44 .mr-hero-eyebrow::after {
+  content: "Stephen Baker Edition";
+  display: block;
+}
+
+.tag-hash-mr-54 .mr-hero-eyebrow::after {
+  content: "Oliver Farshi Edition";
+  display: block;
+}
+
 .tag-hash-mr-56 .mr-hero-eyebrow::after {
   content: "Deb Chachra Edition";
+  display: block;
+}
+
+.tag-hash-mr-59 .mr-hero-eyebrow::after {
+  content: "Grant Aaron Edition";
   display: block;
 }
 
