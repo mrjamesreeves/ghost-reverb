@@ -1,7 +1,8 @@
 /* ==========================================================================
    ZEN — jamesreeves.co
    One centered column. Typography carries the identity:
-   Bebas Neue Pro (display), IBM Plex Serif (body), IBM Plex Sans (labels).
+   Bebas Neue Pro (titles only), IBM Plex Serif (body + titles in
+   lists), Franklin Gothic URW (labels and actions, in caps).
    Values extracted from the Zen Figma comps (1500px canvas).
    ========================================================================== */
 
@@ -17,11 +18,9 @@ p, h1, h2, h3, h4, h5, h6, figure, blockquote { margin: 0; }
 /* --- Tokens ---------------------------------------------------------------- */
 
 :root {
-  --sans:      "ibm-plex-sans", sans-serif;
-  --serif:     "ibm-plex-serif", serif;
-  --display:   "bebas-neue-pro", sans-serif;
-  --display-x: "bebas-neue-pro-expanded", sans-serif;
-  --cond:      "franklin-gothic-urw", sans-serif;   /* nav + section labels (regular width, medium) */
+  --sans:      "franklin-gothic-urw", sans-serif;   /* labels + actions (Medium caps); small running text (Book) */
+  --serif:     "ibm-plex-serif", serif;             /* body + titles in lists */
+  --display:   "bebas-neue-pro", sans-serif;        /* titles only */
 
   --ink:   #000;
   --paper: #fff;
@@ -40,6 +39,76 @@ body {
   font-family: var(--serif);
   font-size: 19px;
   line-height: 1.6;
+}
+
+/* --- Label voice -------------------------------------------------------------
+   ONE style for every label and action on the site: Franklin Medium,
+   12px caps at 5% tracking (Figma "Zen 3", 382-3 / 411-3718). The
+   rules further down add only what is particular to each element —
+   line-height, colour, spacing. Change the voice here, not there.
+
+   Antialiased smoothing: macOS browsers render webfonts heavier than
+   Figma's rasterizer; this thins Franklin back to the comp's weight.
+   Scoped to Franklin — applied globally it would lighten the serif
+   body copy too. --- */
+
+.wordmark,
+.site-nav-link,
+.site-footer-links a,
+.cta-title,
+.site-nav-cta-title,
+.cta-button,
+.signup-button,
+.site-nav-signup-go,
+.signup-footer-go,
+.mr-hero-eyebrow,
+.post-meta,
+.post-content h5,
+blockquote strong,
+.subnav-title,
+.subnav-list .archive-num,
+.dial-thumb-name,
+.marginalia a,
+.home-recent-title,
+.home-recent-section,
+.home-recent-date,
+.index-list-date,
+.error-code,
+.error-home {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Small running text — blurbs, captions, taglines, form fields — is
+   Franklin Book in mixed case. Each rule sets its own size. (The kit
+   carries Franklin in Book and Medium only: no italic, nothing
+   heavier — asking for either gets a synthesized face.) */
+.cta-blurb,
+.site-nav-cta-blurb,
+.signup-blurb,
+.home-tile-tagline,
+.home-tile-platform,
+.post-content figcaption,
+.post-image-caption,
+#tracklist li,
+.page-about .post-content ul li,
+.signup-input,
+.site-nav-signup-input,
+.signup-footer-input,
+.signup-success,
+.signup-error,
+.site-nav-signup-success,
+.signup-footer-success {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* --- Sliding underline (reverb lineage) ------------------------------------
@@ -128,15 +197,14 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 32px;
+  /* The row's old height (the 16px wordmark set it): keeps the bar
+     at 108px so everything beneath holds its position. */
+  min-height: 28px;
 }
 
+/* The name is a label like the nav beside it (label voice, above). */
 .wordmark {
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 16px;
   line-height: 24px;
-  letter-spacing: 0.56px;
-  text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
   white-space: nowrap;
@@ -149,19 +217,11 @@ body {
 }
 
 .site-nav-link {
-  font-family: var(--cond);
-  font-weight: 500;
-  font-size: 14px;   /* Figma 307-5 */
   line-height: 24px;
   color: var(--ink);   /* all-black resting; active = underline */
   text-decoration: none;
   white-space: nowrap;
   padding-bottom: 2px;
-  /* macOS browsers render webfonts heavier than Figma's rasterizer —
-     thin the nav back to the comp's weight. (Nav-scoped: applied
-     globally this would lighten the serif body copy too.) */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   /* transition comes from the sliding-underline group above — a
      transition here would REPLACE that list and freeze the slide. */
 }
@@ -175,36 +235,25 @@ body {
    the footer block. */
 .cta-title,
 .site-nav-cta-title {
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: 0.56px;
-  text-transform: uppercase;
-  line-height: 1.4;
+  line-height: 24px;
   margin-bottom: 0;
 }
 
 .cta-blurb,
 .site-nav-cta-blurb {
-  font-family: var(--serif);
-  font-style: italic;
   font-size: 12px;
   line-height: 1.4;
   margin-bottom: 5px;
 }
 
-/* Figma: 75×21 black block, Bebas 11px caps. */
+/* One button everywhere: the 12px label on a black block (Figma
+   382-3: 100×27). */
 .cta-button {
   background: var(--ink);
   color: var(--paper);
   border: 1px solid var(--ink);
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.88px;
-  text-transform: uppercase;
   line-height: 1;
-  padding: 6px 14px 6px;
+  padding: 6px 17px;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -290,12 +339,10 @@ body.menu-open .nav-burger span:last-child {
   padding: 0 6%;
 }
 
+/* Label voice at every hero size — the eyebrow no longer scales with
+   the hero (Figma 382-3: 12px on a 14px line). */
 .mr-hero-eyebrow {
-  font-family: var(--sans);
-  font-size: clamp(12px, 2.9vw, 20px);
-  letter-spacing: 0.12em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  line-height: 14px;
   color: var(--paper);
 }
 
@@ -427,27 +474,32 @@ margin: 0 0 20px;
   margin: 1em 0 1.1em; 
 }
 
-.post-content h3 { 
+/* In-post subheads (track and album names, numbered sections) stay
+   mixed case at their sizes, in Franklin Medium — the heaviest
+   weight in the kit; 600/700 would be synthesized. */
+.post-content h3 {
   font-size: 27px;
   font-family: var(--sans);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.2;
-  margin: 1.8em 0 0.6em; 
+  margin: 1.8em 0 0.6em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .post-content h4 {
   font-family: var(--sans);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 20px;
   margin: 2em 0 0.8em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* h5 lines are metadata ("Room 40 | Bandcamp", "80 minutes |
+   Download") — label voice. */
 .post-content h5 {
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0em;
   margin: 2em 0 0.8em;
 }
 
@@ -485,7 +537,6 @@ margin: 0 0 20px;
 }
 
 .page-about .post-content ul li {
-  font-family: var(--sans);
   font-size: 13px;
   line-height: 1.5;
   margin-bottom: 1em;
@@ -498,12 +549,9 @@ margin: 0 0 20px;
   line-height: 1;
 }
 
+/* Quote attribution — label voice. */
 blockquote strong {
-  font-family: var(--sans);
   font-style: normal;
-  letter-spacing: 1px;
-  font-size: 12px;
-  font-weight: 500;
 }
 
 .page-about .post-content blockquote {
@@ -528,6 +576,7 @@ blockquote strong {
 .post-content li { margin-bottom: 0.5em; }
 .post-content li::marker {
   font-family: var(--sans);
+  font-weight: 500;
   font-size: 12px;
   color: var(--dim);
 }
@@ -552,7 +601,6 @@ blockquote strong {
    size — #999 fell short. */
 .post-content figcaption,
 .post-image-caption {
-  font-family: var(--sans);
   font-size: 12px;
   line-height: 1.5;
   color: #767676;
@@ -658,9 +706,6 @@ blockquote strong {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 12px;
   line-height: 24px;
 }
 
@@ -692,6 +737,10 @@ blockquote strong {
   border: 0;
   padding: 0;
   font: inherit;
+  /* Buttons reset these two; without them "Comments" drops out of
+     the meta line's caps. */
+  letter-spacing: inherit;
+  text-transform: inherit;
   color: inherit;
   cursor: pointer;
 }
@@ -720,18 +769,13 @@ blockquote strong {
   width: min(90vw, var(--wide-max));
 }
 
-/* Same voice as the wordmark. */
+/* Same voice as the wordmark (label voice). */
 .subnav-title {
   display: inline-block;
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 16px;
   line-height: 24px;
-  letter-spacing: 0.56px;
-  text-transform: uppercase;
   color: var(--ink);
   text-decoration: none;
-  margin-bottom: 16px;
+  margin-bottom: 10px;   /* Figma 411-3718: list 36px under the title's top */
 }
 
 /* Enumerated list (Dreams, Favorites, Public Works, Notes) — per
@@ -742,36 +786,34 @@ blockquote strong {
   column-gap: 40px;
 }
 
-/* Entries: mixed-case Franklin — the nav voice; caps Bebas is for
-   titles, not inventories this long — led by a smaller gray number
-   in a fixed 30px column (zero-padded by zen.js — "01", "02", …). */
+/* Entries: titles in lists are Plex Serif, mixed case (Figma
+   411-3718: 16px, -1% tracking) — caps are for labels, not
+   inventories this long — led by a gray label-voice number in a
+   fixed 30px column (zero-padded by zen.js — "01", "02", …). */
 .subnav-list a {
   display: block;
   /* fit-content keeps the hover hairline at text width; max-width
      lets long titles still truncate with an ellipsis. */
   width: fit-content;
   max-width: 100%;
-  font-family: var(--cond);
-  font-weight: 500;
+  font-family: var(--serif);
+  font-weight: 400;
   font-size: 16px;
+  letter-spacing: -0.01em;
   line-height: 28px;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  /* Same macOS webfont-weight correction as .site-nav-link. */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 .subnav-list .archive-num {
   display: inline-block;
   width: 30px;
-  font-family: var(--display-x);
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.56px;
+  /* Sits on the title's baseline; at the inherited 28px line-height
+     its box would push every row 3px taller. */
+  line-height: 1;
   color: var(--nav);
 }
 
@@ -818,8 +860,8 @@ blockquote strong {
   opacity: 0;
 }
 
-/* Per comp: 16px Bebas Expanded, white, left-aligned, vertically
-   centered, 10px in from the left edge. */
+/* Label voice, white, left-aligned, vertically centered, 10px in
+   from the left edge. */
 .dial-thumb-name {
   position: absolute;
   inset: 0;
@@ -828,12 +870,7 @@ blockquote strong {
   justify-content: flex-start;
   text-align: left;
   color: var(--paper);
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  line-height: 1.3;
   padding: 4px 8px 4px 10px;
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -870,7 +907,6 @@ blockquote strong {
 }
 
 #tracklist li {
-  font-family: var(--sans);
   font-size: 12px;
   margin-bottom: 0.9em;
   line-height: 1.4;
@@ -918,12 +954,7 @@ blockquote strong {
 
 
 .marginalia a {
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 16px;
   line-height: 24px;
-  letter-spacing: 0.72px;
-  text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
   padding: 0 0 2px;
@@ -1017,12 +1048,8 @@ blockquote strong {
     padding-top: calc(var(--hero-w) * 0.06);
   }
 
-  /* Hero type rides the hero's width: title at 15% of it, eyebrow
-     at 2.5%. */
-  .home-lead .mr-hero-eyebrow {
-    font-size: calc(var(--hero-w) * 0.025);
-  }
-
+  /* The title rides the hero's width (15% of it); the eyebrow stays
+     in the fixed label voice. */
   .home-lead .mr-hero-title {
     font-size: calc(var(--hero-w) * 0.15);
   }
@@ -1032,14 +1059,11 @@ blockquote strong {
   }
 }
 
+/* Label voice. 24px line + 8px = the comp's distance from the caps
+   to the list's top hairline (Figma 382-3). */
 .home-recent-title {
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1.4;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  margin-bottom: 11px;
+  line-height: 24px;
+  margin-bottom: 8px;
 }
 
 /* Six rows: title | section | date on a 40px rhythm, hairlines
@@ -1049,7 +1073,7 @@ blockquote strong {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 136px 95px;
   align-items: baseline;
-  line-height: 39px;
+  line-height: 40px;   /* + the hairline = the comp's 41px pitch */
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   color: var(--ink);
   text-decoration: none;
@@ -1059,10 +1083,12 @@ blockquote strong {
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+/* Titles in lists: Plex Serif, mixed case (same as .subnav-list a). */
 .home-recent-post {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 14px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1085,35 +1111,37 @@ blockquote strong {
   background-size: 100% 1px;
 }
 
+/* Secondary labels: the label voice in Book, light gray (Figma
+   382-3). */
 .home-recent-section,
 .home-recent-date {
-  font-family: var(--sans);
   font-weight: 400;
-  font-size: 14px;
+  color: var(--nav);
+  /* A short line box: the 12px labels share the 16px title's
+     baseline, and at the row's full line-height that offset would
+     stretch every row by 3px. */
+  line-height: 20px;
 }
 
-/* Rail CTA: the upsized variant from the node (title 20, sans 14
-   blurb, 109×24 button), 64px under the list. */
+/* "NOV 01", flush with the hairlines' right end (Figma 382-3). */
+.home-recent-date {
+  text-align: right;
+}
+
+/* Rail CTA, 64px under the list: label-voice title on a taller
+   line, a larger gray blurb (Figma 382-3). */
 .home-rail-cta {
   margin-top: 64px;
 }
 
 .home-rail-cta .cta-title {
-  font-size: 20px;
-  letter-spacing: 0.8px;
+  line-height: 28px;
 }
 
 .home-rail-cta .cta-blurb {
-  font-family: var(--sans);
-  font-style: normal;
   font-size: 14px;
+  color: #666;
   max-width: 390px;
-}
-
-.home-rail-cta .cta-button {
-  font-size: 13px;
-  letter-spacing: 1.04px;
-  padding: 6px 17px;
 }
 
 /* Stacked (below 1290, where the anchored rail would run off the
@@ -1168,7 +1196,6 @@ blockquote strong {
 
 .home-tile-tagline {
   display: block;
-  font-family: var(--serif);
   font-size: 18px;
   line-height: 1.25;
   color: #d5d5d5;
@@ -1177,7 +1204,6 @@ blockquote strong {
 
 .home-tile-platform {
   display: block;
-  font-family: var(--sans);
   font-size: 13px;
   color: #999;
 }
@@ -1230,13 +1256,18 @@ blockquote strong {
   line-height: 28px;
 }
 
+/* Figma 382-3: tagline 6px under the title, platform 3px under that. */
 .home-tile--small .home-tile-tagline {
   font-size: 13px;
-  margin-bottom: 5px;
+  margin-top: 6px;
+  margin-bottom: 3px;
 }
 
+/* The comp still carries the old 9px Plex line here; Franklin at 9px
+   is too small to read, so 11px. */
 .home-tile--small .home-tile-platform {
-  font-size: 9px;
+  font-size: 11px;
+  line-height: 1.2;
 }
 
 /* ==========================================================================
@@ -1261,17 +1292,15 @@ blockquote strong {
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+/* Titles in lists: Plex Serif; the date is a label. */
 .index-list-title {
-  font-family: var(--display-x);
-  font-weight: 600;
-  font-size: 18px;
-  letter-spacing: 0.72px;
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
 }
 
 .index-list-date {
-  font-family: var(--sans);
-  font-size: 12px;
   color: var(--dim);
   white-space: nowrap;
 }
@@ -1298,9 +1327,14 @@ blockquote strong {
   justify-self: start;
 }
 
+/* A block on its own 24px line, so the blurb tucks directly under
+   the name (Figma 382-3) instead of under the 30px body line an
+   inline link would sit on. fit-content keeps the link — and its
+   hover hairline — at text width. */
 .wordmark--footer {
+  display: block;
+  width: fit-content;
   color: var(--ink);
-  margin-bottom: 3px;
 }
 
 .site-footer-links {
@@ -1310,16 +1344,11 @@ blockquote strong {
   gap: 8px 28px;
 }
 
-/* Mirrors the header nav exactly: same face, size, and smoothing. */
+/* Mirrors the header nav exactly (label voice). */
 .site-footer-links a {
-  font-family: var(--cond);
-  font-weight: 500;
-  font-size: 14px;
   line-height: 24px;
   color: var(--ink);
   text-decoration: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 .site-footer-icons {
@@ -1392,8 +1421,6 @@ blockquote strong {
 }
 
 .signup-blurb {
-  font-family: var(--sans);
-  font-style: italic;
   font-size: clamp(16px, 2.4vw, 20px);
   line-height: 1.4;
   max-width: 400px;
@@ -1412,7 +1439,6 @@ blockquote strong {
   border-bottom: 1px solid var(--ink);
   border-radius: 0;
   background: none;
-  font-family: var(--sans);
   font-size: 14px;
   padding: 6px 0;
   outline: none;
@@ -1432,9 +1458,6 @@ blockquote strong {
   color: var(--paper);
   border: 1px solid var(--ink);
   border-radius: 5px;
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 16px;
   line-height: 1;
   padding: 9px 33px;
   transition: background 0.15s ease, color 0.15s ease;
@@ -1450,7 +1473,6 @@ blockquote strong {
 .signup-success,
 .signup-error {
   display: none;
-  font-family: var(--sans);
   font-size: 14px;
   margin-top: 24px;
 }
@@ -1514,12 +1536,6 @@ blockquote strong {
 
   .site-top-inner { width: 100%; }
 
-  /* Full-ink 24px wordmark. */
-  .wordmark {
-    font-size: 24px;
-    letter-spacing: 0.96px;
-  }
-
   .nav-burger { display: block; }
 
   /* The nav row becomes a full-screen white menu, opened by the
@@ -1545,8 +1561,8 @@ blockquote strong {
     visibility: visible;
   }
 
+  /* Label voice on a 44px row (the tap target). */
   .site-nav-link {
-    font-size: 20px;
     line-height: 44px;
     color: var(--ink);
     padding-bottom: 0;
@@ -1559,8 +1575,6 @@ blockquote strong {
     display: block;
     margin-top: 56px;
   }
-
-  .site-nav-cta-title { font-size: 17px; }
 
   .site-nav-cta-blurb {
     font-size: 12px;
@@ -1582,7 +1596,6 @@ blockquote strong {
     border-bottom: 1px solid var(--ink);
     border-radius: 0;
     background: none;
-    font-family: var(--sans);
     font-size: 14px;
     padding: 6px 0;
     outline: none;
@@ -1600,9 +1613,6 @@ blockquote strong {
     color: var(--paper);
     border: 1px solid var(--ink);
     border-radius: 5px;
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 13px;
     line-height: 1;
     padding: 8px 21px;
     transition: background 0.15s ease, color 0.15s ease;
@@ -1616,7 +1626,6 @@ blockquote strong {
   .site-nav-signup-form.success { display: none; }
   .site-nav-signup-form.success ~ .site-nav-signup-success {
     display: block;
-    font-family: var(--sans);
     font-size: 14px;
     margin-top: 18px;
   }
@@ -1711,7 +1720,6 @@ blockquote strong {
     border-bottom: 1px solid var(--ink);
     border-radius: 0;
     background: none;
-    font-family: var(--sans);
     font-size: 14px;
     padding: 6px 0;
     outline: none;
@@ -1728,9 +1736,6 @@ blockquote strong {
     color: var(--paper);
     border: 1px solid var(--ink);
     border-radius: 5px;
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 13px;
     line-height: 1;
     padding: 8px 21px;
     transition: background 0.15s ease, color 0.15s ease;
@@ -1745,7 +1750,6 @@ blockquote strong {
   .signup-footer-form.success { display: none; }
   .signup-footer:has(.signup-footer-form.success) .signup-footer-success {
     display: block;
-    font-family: var(--sans);
     font-size: 14px;
     margin-top: 18px;
   }
@@ -1761,9 +1765,6 @@ blockquote strong {
 }
 
 .error-code {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 12px;
   line-height: 24px;
   color: #767676;
 }
@@ -1779,9 +1780,6 @@ blockquote strong {
 }
 
 .error-home {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 12px;
   color: var(--ink);
   text-decoration: none;
 }
