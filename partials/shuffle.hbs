@@ -1,0 +1,33 @@
+{{!-- Shuffle: a section URL that opens on a RANDOM post instead of
+     the latest (Art Diary, Dreams, Favorite Things). Handlebars has
+     no randomness, so the channel still renders the latest post (the
+     no-JS / crawler fallback) and this inline script hands off to a
+     random post's own URL before the page is shown.
+
+     Include it inside the channel's {{#get}} block, BEFORE the post —
+     it expects `posts` in scope and must run before the post parses.
+
+     - location.replace: the section URL never enters history, so
+       Back returns to wherever the reader came from.
+     - Arriving from a post in the same section never lands on that
+       same post again.
+     - html.is-shuffling hides <main> during the handoff so the latest
+       post doesn't flash (zen.css); it clears itself if the
+       navigation somehow never happens. --}}
+<script>
+(function () {
+  var urls = [{{#foreach posts}}"{{url}}"{{#unless @last}},{{/unless}}{{/foreach}}];
+  var from = '';
+  try {
+    var ref = new URL(document.referrer);
+    if (ref.origin === location.origin) from = ref.pathname;
+  } catch (e) {}
+  var pool = urls.filter(function (u) { return u !== from; });
+  if (!pool.length) return;
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  var root = document.documentElement;
+  root.classList.add('is-shuffling');
+  setTimeout(function () { root.classList.remove('is-shuffling'); }, 10000);
+  location.replace(pick + location.search + location.hash);
+})();
+</script>

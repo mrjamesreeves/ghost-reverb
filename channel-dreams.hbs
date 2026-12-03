@@ -1,11 +1,14 @@
 {{!< default}}
 
-{{!-- /dreams/ — latest post as a full post; 3-column numbered list
-     subnav below. Literal tag filter — {{#get}} can't interpolate. --}}
+{{!-- /dreams/ — opens on a RANDOM post: shuffle.hbs hands off to
+     one, and the latest post renders as the no-JS fallback. 3-column
+     numbered list subnav below. Literal tag filter — {{#get}} can't
+     interpolate. --}}
 
 {{#contentFor "title"}}Dreams — {{@site.title}}{{/contentFor}}
 
 {{#get "posts" filter="tag:dreams" limit="all" order="published_at desc" include="tags"}}
+  {{> "shuffle"}}
   {{#foreach posts limit="1"}}
     {{> "post-view"}}
   {{/foreach}}

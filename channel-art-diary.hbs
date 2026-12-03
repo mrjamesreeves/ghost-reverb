@@ -1,11 +1,14 @@
 {{!< default}}
 
-{{!-- /art-diary/ — latest post as a full post; thumbnail-grid subnav
-     below. Literal tag filter — {{#get}} can't interpolate. --}}
+{{!-- /art-diary/ — opens on a RANDOM post: shuffle.hbs hands off to
+     one, and the latest post renders as the no-JS fallback.
+     Thumbnail-grid subnav below. Literal tag filter — {{#get}} can't
+     interpolate. --}}
 
 {{#contentFor "title"}}Art Diary — {{@site.title}}{{/contentFor}}
 
 {{#get "posts" filter="tag:art-diary" limit="all" order="published_at desc" include="tags"}}
+  {{> "shuffle"}}
   {{#foreach posts limit="1"}}
     {{> "post-view"}}
   {{/foreach}}

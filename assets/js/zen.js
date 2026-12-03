@@ -10,7 +10,9 @@
  *    uppercased rerun suffixes like 23r → MR23R).
  * 4. Subnav            — marks the entry matching the current URL
  *    (or the first entry on channel pages) and wires the meta-line
- *    prev/next arrows from its neighbors.
+ *    prev/next arrows from its neighbors. (Art Diary, Dreams and
+ *    Favorite Things never stay on their channel URL — the inline
+ *    script in partials/shuffle.hbs hands off to a random post.)
  * 5. Marginalia        — on MR posts, clones the Download/Podcast
  *    anchors out of the post's first h4 into the right rail, adds a
  *    Tracklist anchor when the post has an <ol>, and fades the rail

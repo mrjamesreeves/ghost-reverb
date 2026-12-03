@@ -152,6 +152,14 @@ blockquote strong,
   position: relative;
 }
 
+/* Shuffle handoff (partials/shuffle.hbs): a section URL is passing
+   the reader to a random post — keep the fallback post it rendered
+   out of sight until the new page arrives. */
+.is-shuffling .site-main,
+.is-shuffling .site-footer {
+  visibility: hidden;
+}
+
 /* ==========================================================================
    WORDMARK + NAV — a plain, always-visible row (per Figma 285-612):
    black wordmark left, Franklin links right at #999; the current
@@ -870,7 +878,7 @@ blockquote strong {
   justify-content: flex-start;
   text-align: left;
   color: var(--paper);
-  line-height: 1.3;
+  line-height: 1.1;
   padding: 4px 8px 4px 10px;
   opacity: 0;
   transition: opacity 0.25s ease;
