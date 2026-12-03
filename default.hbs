@@ -14,6 +14,9 @@
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="stylesheet" href="https://use.typekit.net/eer6kbs.css">
     <link rel="stylesheet" type="text/css" href="{{asset "css/zen.css"}}">
+    {{!-- Per-template extras (e.g. page-spite.hbs loads spite.css)
+         via {{#contentFor "head"}}. --}}
+    {{{block "head"}}}
 
     {{ghost_head}}
 </head>

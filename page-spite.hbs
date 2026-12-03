@@ -1,0 +1,214 @@
+{{!< default}}
+
+{{!-- /spite/ — the Spite product page (Figma "Spite" file, DC 4,
+     node 1131:1611). Ghost picks this template for the page with the
+     slug `spite` automatically (page-{slug}.hbs outranks the custom
+     template chosen in the editor), so the copy lives HERE, not in
+     the Ghost editor. Styles: assets/css/spite.css, loaded only on
+     this page through the layout's "head" block.
+
+     Images are exports of the Figma nodes (assets/spite/v2/). Each
+     device screen is its own image inside its own .spite-device box,
+     so the hero cycle can later stack more screens per device and
+     crossfade them.
+
+     The old reverb-era custom-spite.hbs stays in the theme: the
+     /spite-terms-privacy/ page still renders through it. --}}
+
+{{#contentFor "head"}}
+    {{!-- Spite's own Typekit kit (Neue Haas Grotesk Display + Text,
+         IBM Plex Serif Text), on top of the site kit in default.hbs. --}}
+    <link rel="stylesheet" href="https://use.typekit.net/kay4pts.css">
+    <link rel="stylesheet" type="text/css" href="{{asset "css/spite.css"}}">
+{{/contentFor}}
+
+<div class="spite">
+
+  {{!-- Hero: name, statement, download, price; then the story beside
+       the device cluster. --}}
+  <section class="spite-hero spite-wrap">
+
+    <div class="spite-hero-head">
+      <h1 class="spite-title">Spite</h1>
+      <p class="spite-tagline">A music player for people who still buy music. No algorithms. Taste is your problem.</p>
+      <a class="spite-button" href="https://apps.apple.com/us/app/spite-music-player/id6757397964">Download for Mac + iOS</a>
+    </div>
+
+    <div class="spite-price">
+      <p class="spite-price-amount">$10</p>
+      <p class="spite-price-note">Free for 30 days, then it&rsquo;s unlocked on all Mac + iOS devices forever. No subscriptions or bullshit. Ever.</p>
+    </div>
+
+    <div class="spite-intro">
+      <p>It&rsquo;d be nice to go back to a time before algorithms poisoned our culture. Now more than ever, Adorno&rsquo;s dictum rings true: we&rsquo;re given &ldquo;the freedom to choose what is always the same.&rdquo; But renting music is stupid and other music players are infested with robots. I craved a dead-simple widget that:</p>
+      <ul>
+        <li>Displays nice album artwork and doesn&rsquo;t feel like managing a spreadsheet.</li>
+        <li>Reliably syncs my library with my other devices and requires as little management as possible.</li>
+        <li>Runs on bulletproof XML rather than proprietary mysteries in the ether.</li>
+      </ul>
+      <p>I asked some friends if they&rsquo;d like to help me build an altar for the holy format of the MP3. They wished me luck. &ldquo;To hell with them,&rdquo; I told C. &ldquo;I&rsquo;ll build it anyway and destroy Spotify and Apple.&rdquo; She smiled and said spite was an interesting reason to make something.</p>
+    </div>
+
+    {{!-- Device cluster. Each device stacks one screen per album or
+         mixtape, in the same order (Earth, M83, Zen Ten, Pole,
+         Minimal Wave, library stats, Eleh); the first shows at load,
+         the rest load later and crossfade in turn
+         (assets/js/spite.js). Mac + iPhone screens are captures; the
+         CarPlay ones are redrawn from the Figma mock (generator kept
+         in Dev/Spite/site-captures/_carplay). The stats step keeps
+         Minimal Wave's CarPlay screen: the same song is still
+         playing. --}}
+    <div class="spite-devices" role="img" aria-label="Spite playing the same music on a Mac, an iPhone and CarPlay" data-spite-cycle>
+      <div class="spite-device spite-device--mac" data-cycle="0">
+        <img class="is-on is-top" src="{{asset "spite/v2/cycle/earth-mac.webp"}}" width="1600" height="1000" alt="" loading="eager">
+        <img data-src="{{asset "spite/v2/cycle/m83-mac.webp"}}" width="1600" height="1000" alt="">
+        <img data-src="{{asset "spite/v2/cycle/zen-mac.webp"}}" width="1600" height="1000" alt="">
+        <img data-src="{{asset "spite/v2/cycle/pole-mac.webp"}}" width="1600" height="1000" alt="">
+        <img data-src="{{asset "spite/v2/cycle/minimal-mac.webp"}}" width="1600" height="1000" alt="">
+        <img data-src="{{asset "spite/v2/cycle/stats-mac.webp"}}" width="1600" height="1000" alt="">
+        <img data-src="{{asset "spite/v2/cycle/eleh-mac.webp"}}" width="1600" height="1000" alt="">
+      </div>
+      <div class="spite-device spite-device--carplay" data-cycle="2">
+        <img class="is-on is-top" src="{{asset "spite/v2/cycle/earth-carplay.webp"}}" width="966" height="505" alt="" loading="eager">
+        <img data-src="{{asset "spite/v2/cycle/m83-carplay.webp"}}" width="966" height="505" alt="">
+        <img data-src="{{asset "spite/v2/cycle/zen-carplay.webp"}}" width="966" height="505" alt="">
+        <img data-src="{{asset "spite/v2/cycle/pole-carplay.webp"}}" width="966" height="505" alt="">
+        <img data-src="{{asset "spite/v2/cycle/minimal-carplay.webp"}}" width="966" height="505" alt="">
+        <img data-src="{{asset "spite/v2/cycle/minimal-carplay.webp"}}" width="966" height="505" alt="">
+        <img data-src="{{asset "spite/v2/cycle/eleh-carplay.webp"}}" width="966" height="505" alt="">
+      </div>
+      <div class="spite-device spite-device--iphone" data-cycle="1">
+        <img class="is-on is-top" src="{{asset "spite/v2/cycle/earth-iphone.webp"}}" width="772" height="1489" alt="" loading="eager">
+        <img data-src="{{asset "spite/v2/cycle/m83-iphone.webp"}}" width="772" height="1489" alt="">
+        <img data-src="{{asset "spite/v2/cycle/zen-iphone.webp"}}" width="772" height="1489" alt="">
+        <img data-src="{{asset "spite/v2/cycle/pole-iphone.webp"}}" width="772" height="1489" alt="">
+        <img data-src="{{asset "spite/v2/cycle/minimal-iphone.webp"}}" width="772" height="1489" alt="">
+        <img data-src="{{asset "spite/v2/cycle/stats-iphone.webp"}}" width="772" height="1489" alt="">
+        <img data-src="{{asset "spite/v2/cycle/eleh-iphone.webp"}}" width="772" height="1489" alt="">
+      </div>
+    </div>
+
+  </section>
+
+  {{!-- Textured band: two statements, each over a Mac screenshot. --}}
+  <section class="spite-band">
+    <div class="spite-wrap spite-band-inner">
+
+      <div class="spite-band-col">
+        <div class="spite-band-text">
+          <h2>Mixtapes &gt; Playlists</h2>
+          <p>A streamlined interface keeps artwork big and your mixtapes central. Add custom art and dig the harmonious accent colors.</p>
+          <p>Everything you like is fantastic, so there&rsquo;s no need for hearts or stars&mdash;just a delete button to ruthlessly clear out the cruft.</p>
+        </div>
+        <img class="spite-band-shot" src="{{asset "spite/v2/band-mixtapes.webp"}}" width="1280" height="814" alt="A mixtape open in Spite on the Mac, with its artwork filling the window" loading="lazy">
+      </div>
+
+      <div class="spite-band-col">
+        <div class="spite-band-text">
+          <h2>Labels, stats, and seasonal artwork</h2>
+          <p>Be a dork and organize your music by record label. Keep track of your favorite seasonal music with handy stats, and enjoy the handsome classical artwork that is updated monthly to harmonize with the season.</p>
+        </div>
+        <img class="spite-band-shot" src="{{asset "spite/v2/band-labels.webp"}}" width="1280" height="813" alt="Spite&rsquo;s record-label list beside a seasonal painting with library stats" loading="lazy">
+      </div>
+
+    </div>
+  </section>
+
+  {{!-- Three feature cards (iPhone). --}}
+  <section class="spite-cards spite-wrap">
+
+    <article class="spite-card">
+      <img src="{{asset "spite/v2/card-superfresh.webp"}}" width="900" height="1140" alt="The SuperFresh list on iPhone" loading="lazy">
+      <div class="spite-card-text">
+        <h2>SuperFresh</h2>
+        <p>When you&rsquo;re on the go, keep your latest acquisitions a tap away at all times, and bump or pin your heavy rotators to the top.</p>
+      </div>
+    </article>
+
+    <article class="spite-card">
+      <img src="{{asset "spite/v2/card-zen.webp"}}" width="900" height="1140" alt="The Zen Ten mixtape on iPhone" loading="lazy">
+      <div class="spite-card-text">
+        <h2>Zen Ten</h2>
+        <p>Practice equanimity in the face of a chaotic universe: Spite selects ten random songs from your library for a special zen mixtape that changes every midnight because nothing is permanent.</p>
+      </div>
+    </article>
+
+    <article class="spite-card">
+      <img src="{{asset "spite/v2/card-share.webp"}}" width="900" height="1140" alt="A shared mixtape on iPhone" loading="lazy">
+      <div class="spite-card-text">
+        <h2>Share Your Library</h2>
+        <p>Spite is designed for iCloud and Dropbox, and you can deepen your relationships (or wreck them) by sharing your music library. Everything the other person adds or deletes will affect you, and vice versa. It&rsquo;s a good conversation starter.</p>
+      </div>
+    </article>
+
+  </section>
+
+  {{!-- Mac + iPhone, side by side. --}}
+  <section class="spite-pair spite-wrap" role="img" aria-label="The same album in Spite on a Mac and an iPhone">
+    <div class="spite-device spite-device--mac">
+      <img src="{{asset "spite/v2/cycle/m83-mac.webp"}}" width="1600" height="1000" alt="" loading="lazy">
+    </div>
+    <div class="spite-device spite-device--iphone">
+      <img src="{{asset "spite/v2/cycle/m83-iphone.webp"}}" width="772" height="1489" alt="" loading="lazy">
+    </div>
+  </section>
+
+  {{!-- Philosophy / Considerations, with the closing download. --}}
+  <section class="spite-facts spite-wrap">
+
+    <div class="spite-facts-col spite-facts-col--philosophy">
+      <h2>Philosophy</h2>
+      <ul class="spite-list">
+        <li>No subscriptions, user accounts, creepy data harvesting, or upsells. Ever.</li>
+        <li>No recommendations or algorithms. Taste is your problem.</li>
+        <li>Built by a tremendous music nerd who wants to organize albums by record label, quickly hear new acquisitions, and easily access a metadata editor. You&rsquo;re welcome.</li>
+        <li>All proceeds are used to buy more mp3s from artists on Boomkat and Bandcamp because that&rsquo;s the circle of life.</li>
+      </ul>
+    </div>
+
+    <div class="spite-facts-col spite-facts-col--considerations">
+      <h2>Considerations</h2>
+      <ul class="spite-list">
+        <li>Apple only. MacOS + iOS 26+.</li>
+        <li>Requires iCloud or Dropbox for telephone sync.</li>
+        <li>Supports all the good extensions: mp3, flac, wav, aiff, aac, m4a, opus.</li>
+        <li>XML is the way. Playlists live in a folder you can see.</li>
+        <li>Works with CarPlay. Looks nice on an iPad.</li>
+        <li>Last.FM integration like it&rsquo;s 2006, so set your scrobbles for the heart of the sun.</li>
+        <li>Spite has been tested for up to 20,000 songs. It should perform admirably with more than that, but if your library has over 20,000 songs that&rsquo;s too many songs. That&rsquo;s like three months of music not including sleep. But there&rsquo;s a 30-day trial period for you to decide if Spite will satisfy your digital hoarding.</li>
+      </ul>
+    </div>
+
+    {{!-- Closing download: sits under Philosophy on wide screens,
+         after both lists on a phone. --}}
+    <div class="spite-cta">
+      <div class="spite-cta-price">
+        <p class="spite-cta-amount">$10</p>
+        <p class="spite-price-note">Free for 30 days, then it&rsquo;s unlocked on all Mac + iOS devices forever.</p>
+      </div>
+      <a class="spite-button" href="https://apps.apple.com/us/app/spite-music-player/id6757397964">Download for Mac + iOS</a>
+    </div>
+
+  </section>
+
+  {{!-- Sign-off: about the icon. --}}
+  <section class="spite-signoff">
+    <div class="spite-wrap spite-signoff-inner">
+      <img class="spite-icon" src="{{asset "spite/v2/icon.webp"}}" width="444" height="444" alt="The Spite app icon: the fragmented marble head of a boy" loading="lazy">
+      <div class="spite-signoff-text">
+        <h2>About the icon</h2>
+        <p>This fragmented head of a colossal boy from two thousand years ago captures today&rsquo;s psychic shred and shear better than anything I&rsquo;ve seen.</p>
+      </div>
+    </div>
+  </section>
+
+  {{!-- Privacy, credits, contact. --}}
+  <section class="spite-credits spite-wrap">
+    <p><a href="{{@site.url}}/spite-terms-privacy/#spite-content">Privacy policy</a>.</p>
+    <p>Heavy duty thanks to <a href="http://candychang.com/" target="_blank" rel="noopener">Candy Chang</a>, <a href="https://timbornholdt.com/" target="_blank" rel="noopener">Tim Bornholdt</a>, <a href="https://www.thetonearm.com/" target="_blank" rel="noopener">Michael Donaldson</a>, <a href="http://oliverfarshi.com/" target="_blank" rel="noopener">Oliver Farshi</a>, <a href="https://hicks.design/" target="_blank" rel="noopener">Jon Hicks</a>, <a href="https://www.davidjohnmead.com/" target="_blank" rel="noopener">David Mead</a>, <a href="https://danparham.com/" target="_blank" rel="noopener">Dan Parham</a>, and <a href="http://ruk.ca/" target="_blank" rel="noopener">Peter Rukavina</a>.</p>
+    <p><a href="mailto:james@jamesreeves.co">Contact</a>.</p>
+  </section>
+
+</div>
+
+<script src="{{asset "js/spite.js"}}" defer></script>

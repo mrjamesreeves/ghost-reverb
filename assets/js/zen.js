@@ -474,7 +474,8 @@
   // pick it up without being enumerated. Skips links that already
   // carry a background effect (the class-based sliding underlines),
   // links wrapping images, and contexts with their own hover language
-  // (top nav, image grids, wordmark, title, Ghost kg-* cards).
+  // (top nav, image grids, wordmark, title, Ghost kg-* cards), and
+  // links dressed as buttons (a solid background of their own).
 
   (function autoUnderline() {
     var SKIP = '.site-nav, .subnav-grid, .mr-grid, .home-recent, .wordmark, .post-title, [class*="kg-"]';
@@ -485,6 +486,7 @@
       var cs = getComputedStyle(a);
       if (cs.textDecorationLine !== 'none') return;
       if (cs.backgroundImage !== 'none') return;
+      if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') return;
       a.classList.add('u-slide');
     });
   })();

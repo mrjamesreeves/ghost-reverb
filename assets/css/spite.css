@@ -1,0 +1,605 @@
+/* ==========================================================================
+   SPITE — /spite/ product page (page-spite.hbs)
+   Figma "Spite" file, DC 4 (1131:1611), drawn on a 1512px canvas.
+   Loaded only on that page; everything is scoped under .spite and
+   sits on Zen's tokens (zen.css). The comp's measurements are noted
+   beside the rules that carry them.
+
+   Type: Bebas Neue Pro for the name; Neue Haas Grotesk Display for
+   statements and the price (Medium / Bold), Neue Haas Grotesk Text
+   for the price note; IBM Plex Serif for running copy.
+
+   Fonts come from two Typekit kits: the site kit (default.hbs) and
+   Spite's own (kay4pts, linked from page-spite.hbs AFTER the site
+   kit). Adobe's weight numbers are not the foundry's:
+     neue-haas-grotesk-display 600 = "65 Medium"   (700 = "75 Bold")
+     neue-haas-grotesk-text    500 = "65 Medium"   (site kit)
+     ibm-plex-serif            500 = "Text" on this page — the Spite
+       kit's 500 is declared last, so it replaces the site kit's
+       Medium here. 400 is Regular.
+   ========================================================================== */
+
+.spite {
+  --grotesk: "neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --grotesk-text: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --earth: #635349;          /* rules on white */
+  --gutter: clamp(20px, 6.4vw, 100px);
+
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 1316px column, centered: the comp's left edges sit at 100-102 and
+   its right edges at 1410-1418 on the 1512 canvas; this splits the
+   difference (98 / 1414). */
+.spite-wrap {
+  width: min(1316px, 100% - 2 * var(--gutter));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.spite h2 {
+  font-family: var(--grotesk);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-wrap: balance;        /* "Labels, stats, and / seasonal artwork", as drawn */
+}
+
+.spite ul { margin: 0; padding: 0; list-style: none; }
+
+/* --- Download button ------------------------------------------------------- */
+
+.spite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 229px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--grotesk-text);
+  font-weight: 500;                                /* Neue Haas Text 65 Medium */
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.spite-button:hover,
+.spite-button:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* --- Price note (hero + closing download) ---------------------------------- */
+
+.spite-price-note {
+  font-family: var(--grotesk-text);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   HERO — name / statement / download on the left, price at the right
+   edge; beneath them the story (485) beside the device cluster (750).
+   ========================================================================== */
+
+.spite-hero {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);       /* 485 | 77 | 750 */
+  grid-template-areas:
+    "head  price"
+    "intro devices";
+  column-gap: 5.87%;
+  row-gap: 47px;
+  padding-top: 152px;                              /* name at y260 under the 108 header */
+}
+
+.spite-hero-head { grid-area: head; }
+
+.spite-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 150px;
+  line-height: 140px;
+  text-transform: uppercase;
+  /* Browsers seat Bebas 6px higher in its line than Figma does. */
+  position: relative;
+  top: 6px;
+}
+
+.spite-tagline {
+  font-family: var(--grotesk);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+  max-width: 450px;
+  margin-top: 11px;
+}
+
+.spite-hero-head .spite-button { margin-top: 18px; }
+
+.spite-price {
+  grid-area: price;
+  justify-self: end;
+  width: 237px;
+  margin-top: 173px;                               /* $10 at y433 */
+}
+
+.spite-price-amount {
+  font-family: var(--grotesk);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.3;
+  margin-bottom: -6px;                             /* note sits 20px under the figure, as drawn */
+}
+
+.spite-intro {
+  grid-area: intro;
+  font-weight: 500;                                /* Plex Serif Text */
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.spite-intro p + ul,
+.spite-intro ul + p { margin-top: 10px; }
+
+.spite-intro li {
+  position: relative;
+  padding-left: 27px;
+}
+
+.spite-intro li + li { margin-top: 10px; }
+
+.spite-intro li::before {
+  content: "\2022";
+  position: absolute;
+  left: 9px;
+}
+
+/* --- Devices ---------------------------------------------------------------
+   Flat rounded screens, no shadows. Every device is a box holding its
+   screen image; positions are percentages of the cluster so the group
+   scales as one. (Cluster 756.2 x 478.7 in the comp.) */
+
+.spite-device {
+  overflow: hidden;
+  background: #000;
+}
+
+.spite-device img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A hairline edge on the Mac, so a screen full of white artwork
+   doesn't dissolve into the white page. (The phone and CarPlay
+   screens are dark at their edges.) */
+.spite-device--mac {
+  position: relative;
+  isolation: isolate;        /* keeps the edge under the phone + CarPlay that overlap it */
+}
+
+.spite-device--mac::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}
+
+.spite-devices {
+  grid-area: devices;
+  align-self: start;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 756.224 / 478.671;
+  margin-top: 6px;
+}
+
+.spite-devices .spite-device { position: absolute; }
+
+/* Hero cycle (assets/js/spite.js): each device stacks its screens;
+   .is-on is the one showing, .is-top the one fading in over it. */
+.spite-devices .spite-device img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+
+.spite-devices .spite-device img.is-on { opacity: 1; }
+.spite-devices .spite-device img.is-top { z-index: 1; }
+
+.spite-devices .spite-device--mac {
+  left: 7.627%;
+  top: 0;
+  width: 92.373%;
+  aspect-ratio: 698.545 / 436.591;
+  border-radius: 2.347cqw;                         /* 17.75 */
+}
+
+.spite-devices .spite-device--iphone {
+  left: 0;
+  top: 30.033%;
+  width: 22.964%;
+  aspect-ratio: 173.66 / 334.916;
+  border-radius: 2.347cqw;
+}
+
+.spite-devices .spite-device--carplay {
+  left: 24.055%;
+  top: 64.7%;
+  width: 42.62%;
+  aspect-ratio: 322.307 / 168.316;
+  border-radius: 1.894cqw;                         /* 14.3 */
+}
+
+/* ==========================================================================
+   BAND — full-bleed texture (baked into the image; no CSS tint), two
+   statements each over a Mac screenshot.
+   ========================================================================== */
+
+.spite-band {
+  margin-top: 88px;
+  padding: 61px 0 51px;
+  background: #55473e url("../spite/v2/texture-band.webp") center / cover no-repeat;
+  color: var(--paper);
+}
+
+.spite-band-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 38px;
+}
+
+.spite-band-col {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--paper);
+  padding-top: 12px;
+}
+
+/* Text grows, so the two screenshots share a top edge. */
+.spite-band-text {
+  flex: 1;
+  max-width: 475px;
+  padding-bottom: 31px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.spite-band-text h2 { margin-bottom: 5px; }
+.spite-band-text p + p { margin-top: 8px; }
+
+.spite-band-shot {
+  width: 100%;
+  aspect-ratio: 638 / 405;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* ==========================================================================
+   CARDS — three iPhone features.
+   ========================================================================== */
+
+.spite-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+  margin-top: 61px;
+}
+
+.spite-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  border-bottom: 2px solid var(--earth);
+  background: linear-gradient(to bottom, #f1edeb 70%, var(--paper));
+}
+
+.spite-card img {
+  width: 100%;
+  aspect-ratio: 409 / 518;
+  object-fit: cover;
+}
+
+.spite-card-text {
+  flex: 1;
+  min-height: 230px;                               /* card 750 tall in the comp */
+  padding: 16px 49px 20px 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.spite-card-text h2 {
+  line-height: 1.4;
+  margin-bottom: -2px;
+}
+
+/* ==========================================================================
+   PAIR — Mac + iPhone side by side, centered.
+   ========================================================================== */
+
+.spite-pair {
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.4%;                                       /* 31.5 */
+  margin-top: 134px;
+}
+
+.spite-pair .spite-device { border-radius: 1.1535cqw; }   /* 15.1 */
+
+.spite-pair .spite-device--mac {
+  width: 60.55%;                                   /* 794.4 */
+  aspect-ratio: 794.439 / 496.524;
+}
+
+.spite-pair .spite-device--iphone {
+  width: 19.595%;                                  /* 257.1 */
+  aspect-ratio: 257.087 / 495.811;
+}
+
+/* ==========================================================================
+   FACTS — Philosophy / Considerations, ruled lists.
+   ========================================================================== */
+
+.spite-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;                    /* row 1 = Philosophy, so the download tucks under it */
+  column-gap: 9.15%;                               /* 120 */
+  margin-top: 118px;
+}
+
+.spite-facts-col--philosophy { grid-column: 1; grid-row: 1; }
+.spite-facts-col--considerations { grid-column: 2; grid-row: 1 / span 2; }
+.spite-cta { grid-column: 1; grid-row: 2; }
+
+.spite-facts h2 {
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.spite-list {
+  font-weight: 500;                                /* Plex Serif Text */
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.spite-list li + li {
+  margin-top: 11px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(99, 83, 73, 0.5);
+}
+
+/* Closing download, under Philosophy. */
+.spite-cta { margin-top: 74px; }
+
+.spite-cta-price {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.spite-cta-amount {
+  font-family: var(--grotesk);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 36px;                               /* 0.6: the figure overhangs its line */
+}
+
+.spite-cta .spite-price-note {
+  max-width: 248px;
+  margin-top: 3px;
+}
+
+.spite-cta .spite-button { margin-top: 17px; }
+
+/* ==========================================================================
+   SIGN-OFF — about the icon, on the texture.
+   ========================================================================== */
+
+.spite-signoff {
+  margin-top: 87px;
+  padding: 72px 0;
+  background: #55473e url("../spite/v2/texture-signoff.webp") center / cover no-repeat;
+  color: var(--paper);
+}
+
+.spite-signoff-inner {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 61px;
+}
+
+.spite-icon {
+  flex: none;
+  width: 222px;
+  height: 222px;
+  border-radius: 42px;
+}
+
+.spite-signoff-text {
+  width: 561px;
+  max-width: 100%;
+  margin-top: 46px;
+  padding-top: 14px;
+  border-top: 2px solid var(--paper);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.spite-signoff-text h2 { margin-bottom: 8px; }
+.spite-signoff-text p { max-width: 487px; }
+
+/* ==========================================================================
+   CREDITS — privacy policy, thanks, contact.
+   ========================================================================== */
+
+.spite-credits {
+  margin-top: 70px;
+  font-family: var(--grotesk-text);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.spite-credits p + p { margin-top: 10px; }
+
+.spite-credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  transition: color 0.15s ease;
+}
+
+.spite-credits a:hover,
+.spite-credits a:focus-visible { color: var(--dim); }
+
+/* ==========================================================================
+   SMALLER SCREENS — the comp is desktop only; these are the reflow.
+   ========================================================================== */
+
+/* Tablet / small laptop: the story and the devices stop sharing a row. */
+@media (max-width: 1099px) {
+  .spite-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head    price"
+      "devices devices"
+      "intro   intro";
+    column-gap: 32px;
+    row-gap: 48px;
+    padding-top: 96px;
+  }
+
+  .spite-price { margin-top: 0; align-self: end; }
+  .spite-devices { margin-top: 0; }
+  .spite-intro { max-width: 645px; }
+
+  .spite-cards { gap: 24px; }
+  .spite-card-text { padding-right: 20px; }
+  .spite-facts { column-gap: 48px; }
+}
+
+/* Phone: one column throughout. */
+@media (max-width: 767px) {
+  .spite h2 { font-size: 28px; }
+
+  .spite-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "price"
+      "devices"
+      "intro";
+    row-gap: 36px;
+    padding-top: 40px;
+  }
+
+  .spite-title {
+    font-size: 112px;
+    line-height: 100px;
+    top: 4px;
+  }
+
+  .spite-tagline {
+    font-size: 26px;
+    margin-top: 16px;
+  }
+
+  .spite-hero-head .spite-button { margin-top: 20px; }
+
+  .spite-price {
+    justify-self: start;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .spite-price-amount {
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 0;
+  }
+
+  .spite-price .spite-price-note { max-width: 250px; }
+
+  .spite-band {
+    margin-top: 64px;
+    padding: 44px 0;
+  }
+
+  .spite-band-inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+  }
+
+  .spite-band-text { padding-bottom: 24px; }
+  .spite-band-shot { border-radius: 10px; }
+
+  .spite-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .spite-card-text { min-height: 0; }
+
+  .spite-pair { margin-top: 64px; }
+
+  .spite-facts {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 56px;
+    margin-top: 64px;
+  }
+
+  /* The closing download reads last, after both lists. */
+  .spite-facts-col--philosophy,
+  .spite-facts-col--considerations,
+  .spite-cta { grid-column: auto; grid-row: auto; }
+  .spite-cta { margin-top: 0; }
+
+  .spite-signoff {
+    margin-top: 64px;
+    padding: 48px 0;
+  }
+
+  .spite-signoff-inner {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .spite-icon {
+    width: 132px;
+    height: 132px;
+    border-radius: 25px;
+  }
+
+  .spite-signoff-text { margin-top: 0; }
+
+  .spite-credits {
+    margin-top: 48px;
+    font-size: 16px;
+  }
+}
