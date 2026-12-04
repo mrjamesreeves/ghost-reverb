@@ -159,6 +159,20 @@
 
 .spite-intro li + li { margin-top: 10px; }
 
+.spite-intro a,
+.spite-credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  transition: color 0.15s ease;
+}
+
+.spite-intro a:hover,
+.spite-intro a:focus-visible,
+.spite-credits a:hover,
+.spite-credits a:focus-visible { color: var(--dim); }
+
 .spite-intro li::before {
   content: "\2022";
   position: absolute;
@@ -206,7 +220,6 @@
   position: relative;
   container-type: inline-size;
   aspect-ratio: 756.224 / 478.671;
-  margin-top: 6px;
 }
 
 .spite-devices .spite-device { position: absolute; }
@@ -253,8 +266,8 @@
    ========================================================================== */
 
 .spite-band {
-  margin-top: 88px;
-  padding: 61px 0 51px;
+  margin-top: 87px;                                /* band at y1189 */
+  padding: 61px 0 50px;
   background: #55473e url("../spite/v2/texture-band.webp") center / cover no-repeat;
   color: var(--paper);
 }
@@ -275,13 +288,15 @@
 /* Text grows, so the two screenshots share a top edge. */
 .spite-band-text {
   flex: 1;
-  max-width: 475px;
-  padding-bottom: 31px;
-  font-size: 16px;
+  max-width: 610px;
+  padding-bottom: 43px;
+  font-weight: 500;                                /* Plex Serif Text */
+  font-size: 18px;
   line-height: 1.5;
 }
 
-.spite-band-text h2 { margin-bottom: 5px; }
+.spite-band-text h2 { margin-bottom: 8px; }
+.spite-band-text p { color: #ebebeb; }
 .spite-band-text p + p { margin-top: 8px; }
 
 .spite-band-shot {
@@ -299,7 +314,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 42px;
-  margin-top: 61px;
+  margin-top: 86px;                                /* cards at y2007 */
 }
 
 .spite-card {
@@ -463,16 +478,7 @@
 
 .spite-credits p + p { margin-top: 10px; }
 
-.spite-credits a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: from-font;
-  text-underline-position: from-font;
-  transition: color 0.15s ease;
-}
-
-.spite-credits a:hover,
-.spite-credits a:focus-visible { color: var(--dim); }
+/* (Link style shared with the intro — see .spite-intro a.) */
 
 /* ==========================================================================
    SMALLER SCREENS — the comp is desktop only; these are the reflow.
