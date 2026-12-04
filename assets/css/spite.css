@@ -268,7 +268,10 @@
 .spite-band {
   margin-top: 87px;                                /* band at y1189 */
   padding: 61px 0 50px;
-  background: #55473e url("../spite/v2/texture-band.webp") center / cover no-repeat;
+  /* The texture is drawn 80px wider than the 1512 canvas (54 left,
+     26 right); 67.5% puts the canvas where the comp has it. The ?v
+     is bumped whenever the file is replaced, since the name stays. */
+  background: #4a3d34 url("../spite/v2/texture-band.webp?v=3") 67.5% center / cover no-repeat;
   color: var(--paper);
 }
 
@@ -288,7 +291,7 @@
 /* Text grows, so the two screenshots share a top edge. */
 .spite-band-text {
   flex: 1;
-  max-width: 610px;
+  max-width: 550px;
   padding-bottom: 43px;
   font-weight: 500;                                /* Plex Serif Text */
   font-size: 18px;
