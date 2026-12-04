@@ -1,0 +1,45 @@
+{{!< default}}
+
+{{!-- /spite-terms-privacy/ — Spite's terms and privacy policy, in the
+     product page's dress (page-spite.hbs). Ghost picks this template
+     for the page with the slug `spite-terms-privacy` automatically
+     (page-{slug}.hbs outranks the custom template chosen in the
+     editor).
+
+     Unlike the product page, the TEXT stays in the Ghost editor:
+     {{content}} below. Only the masthead and the closing links are
+     written here. Write the text as h2 sections with h4 sub-heads,
+     paragraphs and bullet lists — spite.css lays that flat run of
+     elements out in two columns (see TERMS + PRIVACY there).
+
+     id="spite-content" is the anchor the old template had; links that
+     still carry #spite-content (the product page's, the App Store's)
+     land on the top of this page. --}}
+
+{{#contentFor "head"}}
+    {{!-- Spite's own Typekit kit, on top of the site kit in default.hbs. --}}
+    <link rel="stylesheet" href="https://use.typekit.net/kay4pts.css">
+    <link rel="stylesheet" type="text/css" href="{{asset "css/spite.css"}}">
+{{/contentFor}}
+
+{{#post}}
+<div class="spite spite-legal" id="spite-content">
+
+  {{!-- The product page's masthead: the name (back to /spite/), with
+       this page's title where the statement sits. --}}
+  <header class="spite-legal-head spite-wrap">
+    <p class="spite-title"><a href="{{@site.url}}/spite/">Spite</a></p>
+    <h1 class="spite-tagline">Terms + Privacy</h1>
+  </header>
+
+  <div class="spite-legal-body spite-wrap">
+    {{content}}
+  </div>
+
+  <section class="spite-credits spite-wrap">
+    <p><a href="{{@site.url}}/spite/">Back to Spite</a>.</p>
+    <p><a href="mailto:james@jamesreeves.co">Contact</a>.</p>
+  </section>
+
+</div>
+{{/post}}
