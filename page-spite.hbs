@@ -144,13 +144,28 @@
 
   </section>
 
-  {{!-- Mac + iPhone, side by side. --}}
-  <section class="spite-pair spite-wrap" role="img" aria-label="The same album in Spite on a Mac and an iPhone">
-    <div class="spite-device spite-device--mac">
-      <img src="{{asset "spite/v2/cycle/m83-mac.webp"}}" width="1600" height="1000" alt="" loading="lazy">
+  {{!-- Mac + iPhone, side by side. This pair cycles too, through the
+       hero's screens in the same order but starting one step on
+       (M83), so it opens on a different album than the hero does.
+       Its later screens are only fetched once it scrolls into view. --}}
+  <section class="spite-pair spite-wrap" role="img" aria-label="The same album in Spite on a Mac and an iPhone" data-spite-cycle>
+    <div class="spite-device spite-device--mac" data-cycle="0">
+      <img class="is-on is-top" src="{{asset "spite/v2/cycle/m83-mac.webp"}}" width="1600" height="1000" alt="" loading="lazy">
+      <img data-src="{{asset "spite/v2/cycle/zen-mac.webp"}}" width="1600" height="1000" alt="">
+      <img data-src="{{asset "spite/v2/cycle/pole-mac.webp"}}" width="1600" height="1000" alt="">
+      <img data-src="{{asset "spite/v2/cycle/minimal-mac.webp"}}" width="1600" height="1000" alt="">
+      <img data-src="{{asset "spite/v2/cycle/stats-mac.webp"}}" width="1600" height="1000" alt="">
+      <img data-src="{{asset "spite/v2/cycle/eleh-mac.webp"}}" width="1600" height="1000" alt="">
+      <img data-src="{{asset "spite/v2/cycle/earth-mac.webp"}}" width="1600" height="1000" alt="">
     </div>
-    <div class="spite-device spite-device--iphone">
-      <img src="{{asset "spite/v2/cycle/m83-iphone.webp"}}" width="772" height="1489" alt="" loading="lazy">
+    <div class="spite-device spite-device--iphone" data-cycle="1">
+      <img class="is-on is-top" src="{{asset "spite/v2/cycle/m83-iphone.webp"}}" width="772" height="1489" alt="" loading="lazy">
+      <img data-src="{{asset "spite/v2/cycle/zen-iphone.webp"}}" width="772" height="1489" alt="">
+      <img data-src="{{asset "spite/v2/cycle/pole-iphone.webp"}}" width="772" height="1489" alt="">
+      <img data-src="{{asset "spite/v2/cycle/minimal-iphone.webp"}}" width="772" height="1489" alt="">
+      <img data-src="{{asset "spite/v2/cycle/stats-iphone.webp"}}" width="772" height="1489" alt="">
+      <img data-src="{{asset "spite/v2/cycle/eleh-iphone.webp"}}" width="772" height="1489" alt="">
+      <img data-src="{{asset "spite/v2/cycle/earth-iphone.webp"}}" width="772" height="1489" alt="">
     </div>
   </section>
 

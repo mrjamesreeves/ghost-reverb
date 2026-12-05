@@ -229,17 +229,18 @@
 
 .spite-devices .spite-device { position: absolute; }
 
-/* Hero cycle (assets/js/spite.js): each device stacks its screens;
-   .is-on is the one showing, .is-top the one fading in over it. */
-.spite-devices .spite-device img {
+/* Device cycle (assets/js/spite.js) — the hero cluster and the Mac +
+   iPhone pair further down: each device stacks its screens; .is-on
+   is the one showing, .is-top the one fading in over it. */
+[data-spite-cycle] .spite-device img {
   position: absolute;
   inset: 0;
   opacity: 0;
   transition: opacity 1.1s ease-in-out;
 }
 
-.spite-devices .spite-device img.is-on { opacity: 1; }
-.spite-devices .spite-device img.is-top { z-index: 1; }
+[data-spite-cycle] .spite-device img.is-on { opacity: 1; }
+[data-spite-cycle] .spite-device img.is-top { z-index: 1; }
 
 .spite-devices .spite-device--mac {
   left: 7.627%;
@@ -366,7 +367,10 @@
   margin-top: 134px;
 }
 
-.spite-pair .spite-device { border-radius: 1.1535cqw; }   /* 15.1 */
+.spite-pair .spite-device {
+  position: relative;                              /* holds its stacked screens */
+  border-radius: 1.1535cqw;                        /* 15.1 */
+}
 
 .spite-pair .spite-device--mac {
   width: 60.55%;                                   /* 794.4 */
