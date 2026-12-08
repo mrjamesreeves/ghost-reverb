@@ -465,12 +465,13 @@ margin: 0 0 20px;
 }
 
 .post-content h2 {
-  font-size: 32px;
-  font-family: var(--display);
-  font-weight: 600;   /* Adobe maps Bebas Bold to 600 — 700 faux-bolds */
-  letter-spacing: 0.05em;
+  font-size: 36px;
+  font-family: "franklin-gothic-urw", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1;
   margin: 1.8em 0 0.6em;
+  padding-right: 15%;
 }
 
 .page-about .post-content h2 {

@@ -1,0 +1,23 @@
+301:
+  ^/tag/podcast/rss/?$: https://feeds.transistor.fm/midnightradio
+  ^/archive/?$: /notebook/
+  ^/tag/journal/?$: /tag/notebook/
+  ^/tag/journal/page/(\d+)/?$: /tag/notebook/page/$1/
+  ^/journal/(.*): /notebook/$1
+  ^/the-first-two-miles-are-always-murder: /music-for-running
+  ^/tag/midnight-radio/: /radio
+  ^/tag/reading: /reading
+  ^/tag/midnight-radio: /radio
+  ^/38: /darkly-euphoric
+  ^/52: /a-torchlight-shining-at-the-bastards/
+  ^/53: /how-to-think-about-dreams/
+  ^/55: /lost-futures-new-spirituals/
+  ^/57: /moonlight/
+  ^/58: /the-accidental-image/
+  ^/59: /sacred-secular/
+  ^/40: /bodies-without-organs
+  ^/43: /neglected-utopian-energy
+  ^/installations/(.*): /$1
+  ^/installations/?$: /public-works/
+  ^/art-installations/?$: /public-works/
+  ^/public-works/(.+): /$1
