@@ -1825,7 +1825,15 @@ blockquote strong {
 }
 
 
-.tag-heavy-rotation .post-content img {
-  width: 50%;
-  margin: 0;
-}
+  .tag-heavy-rotation h2 {
+    margin-top: 140px !important;
+    }
+  .tag-heavy-rotation h2:first-of-type {
+    margin-top: 60px !important;
+    }
+
+      .tag-heavy-rotation h4 {
+    margin: 0 !important;
+    }
+
+    .tag-heavy-rotation .kg-image-card { margin-top: 40px;   width: 50%; margin-bottom: 20px; }
