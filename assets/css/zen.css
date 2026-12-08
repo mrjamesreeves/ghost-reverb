@@ -509,7 +509,7 @@ margin: 0 0 20px;
 /* h5 lines are metadata ("Room 40 | Bandcamp", "80 minutes |
    Download") — label voice. */
 .post-content h5 {
-  margin: 2em 0 0.8em;
+  margin: 0 0 0.8em;
 }
 
 .post-content h4 a,.post-content h5 a {
@@ -1822,4 +1822,10 @@ blockquote strong {
     transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+
+.tag-heavy-rotation .post-content img {
+  width: 50%;
+  margin: 0;
 }
