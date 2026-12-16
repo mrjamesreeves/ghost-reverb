@@ -671,7 +671,10 @@ blockquote strong {
   content: "Grant Aaron Edition";
   display: block;
 }
-
+.tag-hash-mr-60 .mr-hero-eyebrow::after {
+  content: "Grace Wang Edition";
+  display: block;
+}
 .tag-hash-mr-56 .mr-hero-text {
   padding-top: 40%;
 }
