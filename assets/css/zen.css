@@ -582,7 +582,7 @@ blockquote strong {
   padding-left: 1em;
 }
 
-.post-content li { margin-bottom: 0.5em; }
+.post-content li { margin-bottom: 0.5em; padding-left: 10px;}
 .post-content li::marker {
   font-family: var(--sans);
   font-weight: 500;
