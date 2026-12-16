@@ -582,10 +582,9 @@ blockquote strong {
   padding-left: 1em;
 }
 
-.post-content li { margin-bottom: 0.5em; padding-left: 10px;}
+.post-content li { margin-bottom: 0.33em; padding-left: 10px;}
 .post-content li::marker {
   font-family: var(--sans);
-  font-weight: 500;
   font-size: 12px;
   color: var(--dim);
 }
@@ -610,7 +609,7 @@ blockquote strong {
    size — #999 fell short. */
 .post-content figcaption,
 .post-image-caption {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   color: #767676;
   margin-top: 10px;
@@ -630,7 +629,7 @@ blockquote strong {
   /* Caption measure caps at 600px for readability, but the left edge
      stays pinned to the hero: margin-left = half the leftover space,
      the same math the hero's auto-centering resolves to. */
-  max-width: 600px;
+  max-width: 640px;
   margin: 10px 0 0 calc(50% - min(var(--img-max), 92vw) / 2);
 }
 
