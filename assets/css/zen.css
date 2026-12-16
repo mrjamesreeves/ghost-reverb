@@ -679,6 +679,15 @@ blockquote strong {
   padding-top: 40%;
 }
 
+.mr-hero-eyebrow {
+  font-family: var(--sans);
+font-weight: 500;
+font-size: 18px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+line-height: 1.2 !important;
+}
+
 /* Wide + full Koenig cards break out of the text column up to img-max.
    kg-* classes are emitted by the Ghost editor at runtime — style them
    even though no template references them. */
