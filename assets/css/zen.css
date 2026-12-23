@@ -64,6 +64,8 @@ body {
 .mr-hero-eyebrow,
 .post-meta,
 .post-content h5,
+.post.post--books .post-content > h2,
+.post.post--books .post-content > h3,
 blockquote strong,
 .subnav-title,
 .subnav-list .archive-num,
@@ -152,6 +154,18 @@ blockquote strong,
   position: relative;
 }
 
+/* HEADER BLOCK, desktop row: 108px bar + 42px here = 150px, so
+   anything that opens with an image starts at y150. Articles that
+   open with their title instead start at y200 — see the
+   `.post > .post-body-col:first-child` rule in POST. Padding, not a
+   margin under the bar: a margin would collapse into the first
+   element's own top margin. The burger bar (≤899) keeps its 28px. */
+@media (min-width: 900px) {
+  .site-main {
+    padding-top: 42px;
+  }
+}
+
 /* Shuffle handoff (partials/shuffle.hbs): a section URL is passing
    the reader to a random post — keep the fallback post it rendered
    out of sight until the new page arrives. */
@@ -168,7 +182,11 @@ blockquote strong,
 
 /* Sticky, tighter, with the ia.net-style frosted backdrop — white
    enough to disappear at the top of a white page, translucent enough
-   that content ghosts through it on scroll. */
+   that content ghosts through it on scroll.
+
+   HEADER BLOCK (Figma 382-3 / 411-3718 / 427-2): the bar itself is
+   108px; `.site-main` adds 42px above the content (below), making
+   the header block 150px. */
 .site-top {
   padding: 40px 0;
   position: sticky;
@@ -414,6 +432,14 @@ body.menu-open .nav-burger span:last-child {
 
 .post-body-col {
   padding-top: 56px;
+}
+
+/* No image above the title (posts without a feature image, Books):
+   the header block reads as 200px — 150 + 50. */
+@media (min-width: 900px) {
+  .post > .post-body-col:first-child {
+    padding-top: 50px;
+  }
 }
 
 .post-title {
@@ -772,6 +798,112 @@ line-height: 1.2 !important;
 .comments-body[hidden] { display: none; }
 
 /* ==========================================================================
+   BOOKS — /books/ (page-books.hbs; Figma jamesreeves.co 427-2).
+   The page is written in the Ghost editor as a flat run: intro
+   paragraph(s), then a heading per year with that year's covers
+   beneath it, one linked image card each. This block lays the run out
+   as the comp: title, intro and grid share the 900 column's left
+   edge, and the covers auto-place five across.
+   ========================================================================== */
+
+/* Comp: the grid's last row sits straight on the footer's own 110px
+   margin — no extra post margin. */
+.post--books {
+  margin-bottom: 0;
+}
+
+.post--books .post-body-col {
+  width: min(var(--img-max), 92vw);
+}
+
+.post--books .post-content {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Everything takes a full row; only a cover (below) takes one cell. */
+.post--books .post-content > * {
+  grid-column: 1 / -1;
+}
+
+/* Intro: the body measure, left-aligned in the wide column. Grid
+   items' margins don't collapse and the 10px row gap sits between
+   every row, so the spacings here are the comp's less that gap. */
+.post--books .post-content > p {
+  max-width: var(--col);
+  margin: 0;
+}
+
+.post--books .post-content > p + p {
+  margin-top: calc(1.15em - 10px);
+}
+
+/* Year label — label voice (shared rule at the top). Comp: 44px
+   under the previous year's covers, 20px above its own. H2 or H3,
+   the editor's two heading buttons — spelled out, not grouped in a
+   selector function, so an old browser can't void the shared label
+   rule over one selector it doesn't know. */
+.post.post--books .post-content > h2,
+.post.post--books .post-content > h3 {
+  line-height: 24px;
+  margin: 34px 0 10px;
+  padding: 0;
+}
+
+/* The first year sits 98px under the intro. */
+.post.post--books .post-content > p + h2,
+.post.post--books .post-content > p + h3 {
+  margin-top: 88px;
+}
+
+.post.post--books .post-content > :first-child {
+  margin-top: 0;
+}
+
+/* A cover: 172×258 in the comp — 2:3, cropped to fill whatever the
+   scan's own proportions are. The doubled .post outranks Ghost's own
+   card stylesheet (cards.min.css, loaded after this file), which puts
+   a top margin on every image card that follows another. */
+.post.post--books .post-content > .kg-image-card {
+  grid-column: auto;
+  margin: 0;
+}
+
+.post--books .kg-image-card a {
+  display: block;
+}
+
+.post--books .kg-image-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* Tablet: four across. Phone: three, in the text column so the
+   page keeps the site's phone margins. */
+@media (max-width: 899px) {
+  .post--books .post-content {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .post--books .post-body-col {
+    width: var(--col);
+  }
+
+  .post--books .post-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .post.post--books .post-content > p + h2,
+  .post.post--books .post-content > p + h3 {
+    margin-top: 54px;
+  }
+}
+
+/* ==========================================================================
    SUBNAV — the section's full index at the bottom of every post and
    channel page (per Figma 285-612 / 280-72): a Franklin section-title
    link with a short rule, then either the 3-column numbered list or
@@ -1039,21 +1171,18 @@ line-height: 1.2 !important;
    Below 1100px everything stacks and the hero reverts to the
    default centered treatment. --- */
 
-.home-lead {
-  margin-top: 30px;
-}
-
 @media (min-width: 1290px) {
   /* The hero's RIGHT edge anchors to the first tile's right edge
      below (10px left of page center — half the tiles' gap), so the
      lead and the tile grid read as one composition. Size is still
      the smallest of: the 750 cap, the WINDOW HEIGHT (full square
-     always in view, hero top ≈ 134), and the distance from that
+     always in view under the 150px header block, 22px to spare), and
+     the distance from that
      anchor to the left browser edge — growth pushes the hero
      leftward, never past the edge. The rail starts a fixed 120
      gutter after the anchor. */
   .home-lead {
-    --hero-w: min(750px, calc(50vw - 10px), calc(100vh - 160px));
+    --hero-w: min(750px, calc(50vw - 10px), calc(100vh - 172px));
     display: grid;
     grid-template-columns: var(--hero-w) 534px;
     column-gap: 120px;
@@ -1168,8 +1297,6 @@ line-height: 1.2 !important;
    right edge): hero keeps its default centered treatment; the rail
    becomes a centered block beneath it. */
 @media (max-width: 1289px) {
-  .home-lead { margin-top: 0; }
-
   .home-rail {
     width: min(534px, 88vw);
     margin: 56px auto 0;
@@ -1299,6 +1426,11 @@ line-height: 1.2 !important;
   margin: 0 auto 96px;
   display: flex;
   flex-direction: column;
+}
+
+/* Text-led: under the desktop row the list starts at y200. */
+@media (min-width: 900px) {
+  .index-list { margin-top: 50px; }
 }
 
 .index-list-item {
@@ -1782,6 +1914,12 @@ line-height: 1.2 !important;
 .error-page {
   width: min(var(--col), 88vw);
   margin: 18vh auto 22vh;
+}
+
+/* Hung from the window's height, not the header: take back the
+   42px the header block adds on desktop so the copy stays put. */
+@media (min-width: 900px) {
+  .error-page { margin-top: calc(18vh - 42px); }
 }
 
 .error-code {

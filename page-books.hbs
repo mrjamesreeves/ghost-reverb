@@ -1,0 +1,35 @@
+{{!< default}}
+
+{{!-- /books/ — "Good books I've read" (Figma jamesreeves.co 427-2).
+     Ghost picks this template for the page whose slug is `books`.
+
+     Everything is written in the Ghost editor; the BOOKS block in
+     zen.css turns that flat run into the comp's layout:
+       - paragraphs      → the intro, at the body measure
+       - an H2 or H3     → a year label (label voice), full row
+       - each image card → one cover in the five-across grid, cropped
+                           to 2:3; the link set on the image in the
+                           editor is the book's link
+     To add a book: drop the cover under its year heading and set the
+     image's link. Each cover must be its own image card — Ghost's
+     gallery card can't link individual images.
+
+     No feature image here, unlike page.hbs: one set in Ghost admin is
+     only the social-share card for this page. --}}
+
+{{#post}}
+
+  <article class="post post--page post--books" data-slug="{{slug}}">
+
+    <div class="post-body-col">
+      {{#if @page.show_title_and_feature_image}}
+        <h1 class="post-title">{{title}}</h1>
+      {{/if}}
+      <div class="post-content">
+        {{content}}
+      </div>
+    </div>
+
+  </article>
+
+{{/post}}

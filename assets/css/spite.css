@@ -21,6 +21,14 @@
        Medium here. 400 is Regular.
    ========================================================================== */
 
+/* Zen's header block (zen.css) puts 42px under the desktop nav row.
+   These pages are drawn against the bare 108px bar — the name sits
+   at y260 — so they opt out. The one rule here not scoped under
+   .spite: it's the wrapper around it. */
+@media (min-width: 900px) {
+  .site-main { padding-top: 0; }
+}
+
 .spite {
   --grotesk: "neue-haas-grotesk-display", "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --grotesk-text: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
