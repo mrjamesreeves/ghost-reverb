@@ -798,7 +798,8 @@ line-height: 1.2 !important;
 .comments-body[hidden] { display: none; }
 
 /* ==========================================================================
-   BOOKS — /books/ (page-books.hbs; Figma jamesreeves.co 427-2).
+   BOOKS — /good-books/ (page-good-books.hbs; Figma jamesreeves.co
+   427-2).
    The page is written in the Ghost editor as a flat run: intro
    paragraph(s), then a heading per year with that year's covers
    beneath it, one linked image card each. This block lays the run out
