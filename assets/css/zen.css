@@ -836,6 +836,14 @@ line-height: 1.2 !important;
   margin: 0;
 }
 
+/* A section grid's intro is the tag's Description from Ghost admin
+   (partials/grid-tag.hbs) — plain text, one field. pre-line keeps the
+   line breaks typed there: Return starts a new line, a blank line
+   leaves a line's space, which reads as a new paragraph. */
+.post--grid .post-content > p.tag-intro {
+  white-space: pre-line;
+}
+
 .post--grid .post-content > p + p {
   margin-top: calc(1.15em - 10px);
 }

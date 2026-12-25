@@ -23,6 +23,8 @@
  *    the [data-instructions] marker placed in the About editor.
  * 8. Auto hairline     — text links with no underline get the sliding
  *    hairline on hover.
+ * 8b. Section-grid intro — blank lines in a tag's Description become
+ *    paragraph breaks.
  * 9. Grid tile titles  — a hover title too long for its tile steps
  *    down in size until it fits.
  */
@@ -492,6 +494,30 @@
       if (cs.backgroundImage !== 'none') return;
       if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') return;
       a.classList.add('u-slide');
+    });
+  })();
+
+  // ---- 8b. Section-grid intro paragraphs ----------------------------------
+  // The intro on /dreams/ and /art-diary/ is the tag's Description —
+  // one plain-text field. A blank line typed there becomes a real
+  // paragraph break here, so it gets the same spacing as any other
+  // pair of paragraphs. (Without JS, zen.css's pre-line still shows
+  // the breaks, a little looser.) Single line breaks stay as typed.
+
+  (function tagIntro() {
+    document.querySelectorAll('.tag-intro').forEach(function (p) {
+      var parts = p.textContent.split(/\n[ \t]*\n\s*/)
+        .map(function (t) { return t.trim(); })
+        .filter(Boolean);
+      if (parts.length < 2) return;
+      p.textContent = parts[0];
+      var last = p;
+      parts.slice(1).forEach(function (text) {
+        var next = p.cloneNode(false);
+        next.textContent = text;
+        last.after(next);
+        last = next;
+      });
     });
   })();
 
