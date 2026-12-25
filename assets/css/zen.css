@@ -70,7 +70,6 @@ body {
 blockquote strong,
 .subnav-title,
 .subnav-list .archive-num,
-.dial-thumb-name,
 .marginalia a,
 .home-recent-title,
 .home-recent-section,
@@ -936,7 +935,8 @@ line-height: 1.2 !important;
    pointer-events: none lets the click through to the image's link
    underneath. Touch screens have no hover: the caption stays hidden
    there (still read by screen readers) and a tap follows the link. */
-.post.post--grid .post-content .kg-image-card figcaption {
+.post.post--grid .post-content .kg-image-card figcaption,
+.subnav-tile-title {
   position: absolute;
   inset: 0;
   align-content: center;
@@ -1007,8 +1007,8 @@ line-height: 1.2 !important;
 /* ==========================================================================
    SUBNAV — the section's full index at the bottom of every post and
    channel page (per Figma 285-612 / 280-72): a Franklin section-title
-   link with a short rule, then either the 3-column numbered list or
-   the Art Diary thumbnail grid.
+   link with a short rule, then the 3-column numbered list. Dreams
+   and Art Diary have no title link: their index is a grid of tiles.
    ========================================================================== */
 
 .subnav {
@@ -1070,72 +1070,50 @@ line-height: 1.2 !important;
   color: var(--nav);
 }
 
-/* Art Diary thumbnail grid — 8-up, 3:2 tiles, tight gaps. */
-.subnav-grid {
+/* Tile grid (Dreams, Art Diary; partials/subnav-tiles.hbs) — the section grid
+   at index size: nine 2:3 tiles across the 900px width, the same
+   10px apart (91px each). Six across on a tablet, four on a phone.
+   The title card is the big grid's (.subnav-tile-title shares its
+   rule above, sized in cqw of the tile), shown on hover, on keyboard
+   focus, on the current entry, and on a post with no feature image. */
+.subnav-tiles {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 10px;
 }
 
 @media (max-width: 899px) {
-  .subnav-grid { grid-template-columns: repeat(5, 1fr); }
+  .subnav-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 @media (max-width: 599px) {
-  .subnav-grid { grid-template-columns: repeat(4, 1fr); }
+  .subnav-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Tiles run full color at rest; hover / keyboard focus swaps the
-   artwork for a black card carrying the artist's name. */
-.dial-thumb {
+.subnav-tile {
   position: relative;
   display: block;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.05);
-  transition: background 0.25s ease;
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
 }
 
-.dial-thumb img {
+.subnav-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.25s ease;
 }
 
-.dial-thumb:hover,
-.dial-thumb:focus-visible {
-  background: var(--ink);
+@media (hover: hover) {
+  .subnav-tile:hover .subnav-tile-title {
+    opacity: 1;
+  }
 }
 
-.dial-thumb:hover img,
-.dial-thumb:focus-visible img {
-  opacity: 0;
-}
-
-/* Label voice, white, left-aligned, vertically centered, 10px in
-   from the left edge. */
-.dial-thumb-name {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  text-align: left;
-  color: var(--paper);
-  line-height: 1.1;
-  padding: 4px 8px 4px 10px;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-
-.dial-thumb:hover .dial-thumb-name,
-.dial-thumb:focus-visible .dial-thumb-name {
+.subnav-tile:focus-visible .subnav-tile-title,
+.subnav-tile.is-current .subnav-tile-title,
+.subnav-tile.is-imageless .subnav-tile-title {
   opacity: 1;
 }
-
-.dial-thumb-empty { display: block; width: 100%; height: 100%; }
 
 /* ==========================================================================
    MARGINALIA — right rail on MR posts (Download / Podcast / Tracklist /

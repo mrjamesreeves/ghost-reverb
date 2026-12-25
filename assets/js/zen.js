@@ -123,12 +123,12 @@
 
   // ---- 4. Subnav: current entry + prev/next arrows -------------------------
   // Every post page (and channel page) ends with its section's full
-  // index — the 3-column list, the Art thumb grid, or the MR cover
-  // grid. All entries carry data-slug, newest-first.
+  // index — the 3-column list, the tile grid (Dreams, Art Diary),
+  // or the MR cover grid. All entries carry data-slug, newest-first.
 
   (function subnav() {
     var entries = Array.from(document.querySelectorAll(
-      '.subnav-list a[data-slug], .subnav-grid a[data-slug], .mr-grid a[data-slug]'
+      '.subnav-list a[data-slug], .subnav-tiles a[data-slug], .mr-grid a[data-slug]'
     ));
     if (!entries.length) return;
 
@@ -482,7 +482,7 @@
   // links dressed as buttons (a solid background of their own).
 
   (function autoUnderline() {
-    var SKIP = '.site-nav, .subnav-grid, .mr-grid, .home-recent, .wordmark, .post-title, [class*="kg-"]';
+    var SKIP = '.site-nav, .subnav-tiles, .mr-grid, .home-recent, .wordmark, .post-title, [class*="kg-"]';
     document.querySelectorAll('a').forEach(function (a) {
       if (a.closest(SKIP)) return;
       if (a.querySelector('img, svg')) return;
@@ -496,19 +496,31 @@
   })();
 
   // ---- 9. Grid tile titles -------------------------------------------------
-  // A grid tile's hover title is set at the comp's size (Bebas at
-  // 20.93cqw = 36px on a 172px tile; zen.css). A long title would run
-  // past the tile and be clipped, or break mid-word — so each one
-  // that doesn't fit steps down until it does. Sizes stay in cqw, so
-  // a fit found at one width holds at every width. Without this (no
-  // JS, no container units) the title is simply clipped by the tile.
+  // A tile's hover title (grid pages, section grids, and the tile
+  // subnav under a post) is set in zen.css in cqw — hundredths of the
+  // tile's width. A long title would run past the tile and be clipped,
+  // or break mid-word — so each one that doesn't fit steps down from
+  // the stylesheet's size until it does. Sizes stay in cqw, so a fit
+  // found at one width holds at every width. Without this (no JS, no
+  // container units) the title is simply clipped by the tile.
 
   (function gridTitles() {
-    var caps = document.querySelectorAll('.post--grid .kg-image-card figcaption');
+    var caps = document.querySelectorAll(
+      '.post--grid .kg-image-card figcaption, .subnav-tile-title'
+    );
     if (!caps.length) return;
     if (!window.CSS || !CSS.supports || !CSS.supports('font-size', '1cqw')) return;
 
-    var FULL = 20.93, MIN = 10, STEP = 1;   // cqw
+    var MIN = 10, STEP = 1;   // cqw
+
+    // The size the stylesheet gives the title, in cqw of its tile
+    // (the title's parent is the container) — read, not repeated
+    // here, so changing it in zen.css is the only edit needed.
+    function cssSize(cap) {
+      var tile = cap.parentElement.clientWidth;
+      if (!tile) return 0;
+      return Math.round(parseFloat(getComputedStyle(cap).fontSize) / tile * 10000) / 100;
+    }
 
     function fits(cap) {
       var cs = getComputedStyle(cap);
@@ -529,7 +541,7 @@
 
     function fit() {
       caps.forEach(function (cap) {
-        var size = FULL;
+        var size = cssSize(cap);
         while (size > MIN && !fits(cap)) {
           size -= STEP;
           cap.style.fontSize = size + 'cqw';

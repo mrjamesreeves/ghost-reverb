@@ -3,8 +3,8 @@
 {{!-- Canonical post URL: /{slug}/.
 
      Renders the post (post-view picks the MR or standard variant),
-     then the section's subnav — MR cover grid, Art thumbnail grid,
-     or the 3-column numbered list. zen.js wires the meta-line
+     then the section's subnav — MR cover grid, the 9-across tile
+     grid (Dreams, Art Diary), or the 3-column numbered list. zen.js wires the meta-line
      prev/next arrows from the subnav's entries.
 
      TWO HARD RULES learned the slow way:
@@ -29,11 +29,11 @@
     {{/get}}
   {{else}}{{#has tag="Dreams"}}
     {{#get "posts" filter="tag:dreams" limit="all" order="published_at desc"}}
-      {{> "subnav-list" sectionTitle="Dreams" sectionUrl="/dreams/"}}
+      {{> "subnav-tiles" sectionTitle="Dreams"}}
     {{/get}}
   {{else}}{{#has tag="Art"}}
     {{#get "posts" filter="tag:art-diary" limit="all" order="published_at desc"}}
-      {{> "subnav-art"}}
+      {{> "subnav-tiles" sectionTitle="Art Diary"}}
     {{/get}}
   {{else}}{{#has tag="favorites"}}
     {{#get "posts" filter="tag:favorites" limit="all" order="published_at desc"}}

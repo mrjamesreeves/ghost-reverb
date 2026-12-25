@@ -1,0 +1,32 @@
+{{!-- Bottom-of-page subnav as tiles (Dreams and Art Diary posts):
+     the section's grid (see
+     partials/grid-tag.hbs) at index size — nine 2:3 tiles across the
+     900px hero width, 10px apart, one per post, newest first, made
+     from the post's feature image. The post title shows on hover and
+     on the current entry, in the same #333 card as the big grid
+     (shared rule in zen.css; zen.js section 9 fits long titles).
+
+     Expects `posts` in scope and a sectionTitle param (used only for
+     the landmark's name — the drawn mockup has no heading over the
+     tiles). Entries carry data-slug, newest first: zen.js marks
+     .is-current and wires the meta-line prev/next arrows from them.
+
+     sizes: a tile is ~91px on desktop, ~110px on a tablet (6 across)
+     and ~80px on a phone (4 across). --}}
+
+<nav class="subnav" aria-label="More in {{sectionTitle}}">
+  <div class="subnav-tiles">
+    {{#foreach posts}}
+      <a class="subnav-tile{{#unless feature_image}} is-imageless{{/unless}}" href="{{url}}" data-slug="{{slug}}" aria-label="{{title}}">
+        {{#if feature_image}}
+          <img
+            src="{{img_url feature_image size="xs"}}"
+            srcset="{{img_url feature_image size="xxs"}} 150w, {{img_url feature_image size="xs"}} 300w"
+            sizes="110px"
+            alt="" loading="lazy">
+        {{/if}}
+        <span class="subnav-tile-title" aria-hidden="true">{{title}}</span>
+      </a>
+    {{/foreach}}
+  </div>
+</nav>
