@@ -64,8 +64,9 @@ body {
 .mr-hero-eyebrow,
 .post-meta,
 .post-content h5,
-.post.post--books .post-content > h2,
-.post.post--books .post-content > h3,
+.post.post--grid .post-content > h2,
+.post.post--grid .post-content > h3,
+.post.post--grid .post-content > ul,
 blockquote strong,
 .subnav-title,
 .subnav-list .archive-num,
@@ -798,45 +799,45 @@ line-height: 1.2 !important;
 .comments-body[hidden] { display: none; }
 
 /* ==========================================================================
-   BOOKS — /good-books/ (page-good-books.hbs; Figma jamesreeves.co
-   427-2).
+   GRID PAGES — /good-books/ and /favorites/ (partials/grid-page.hbs;
+   Figma jamesreeves.co 427-2 and 437-28).
    The page is written in the Ghost editor as a flat run: intro
-   paragraph(s), then a heading per year with that year's covers
-   beneath it, one linked image card each. This block lays the run out
-   as the comp: title, intro and grid share the 900 column's left
-   edge, and the covers auto-place five across.
+   paragraph(s), optionally a "see also" list of links and a heading
+   per year, then the tiles, one image card each. This block lays the
+   run out as the comps: title, intro and grid share the 900 column's
+   left edge, and the tiles auto-place five across.
    ========================================================================== */
 
 /* Comp: the grid's last row sits straight on the footer's own 110px
    margin — no extra post margin. */
-.post--books {
+.post--grid {
   margin-bottom: 0;
 }
 
-.post--books .post-body-col {
+.post--grid .post-body-col {
   width: min(var(--img-max), 92vw);
 }
 
-.post--books .post-content {
+.post--grid .post-content {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 
-/* Everything takes a full row; only a cover (below) takes one cell. */
-.post--books .post-content > * {
+/* Everything takes a full row; only a tile (below) takes one cell. */
+.post--grid .post-content > * {
   grid-column: 1 / -1;
 }
 
 /* Intro: the body measure, left-aligned in the wide column. Grid
    items' margins don't collapse and the 10px row gap sits between
    every row, so the spacings here are the comp's less that gap. */
-.post--books .post-content > p {
+.post--grid .post-content > p {
   max-width: var(--col);
   margin: 0;
 }
 
-.post--books .post-content > p + p {
+.post--grid .post-content > p + p {
   margin-top: calc(1.15em - 10px);
 }
 
@@ -845,61 +846,150 @@ line-height: 1.2 !important;
    the editor's two heading buttons — spelled out, not grouped in a
    selector function, so an old browser can't void the shared label
    rule over one selector it doesn't know. */
-.post.post--books .post-content > h2,
-.post.post--books .post-content > h3 {
+.post.post--grid .post-content > h2,
+.post.post--grid .post-content > h3 {
   line-height: 24px;
   margin: 34px 0 10px;
   padding: 0;
 }
 
 /* The first year sits 98px under the intro. */
-.post.post--books .post-content > p + h2,
-.post.post--books .post-content > p + h3 {
+.post.post--grid .post-content > p + h2,
+.post.post--grid .post-content > p + h3 {
   margin-top: 88px;
 }
 
-.post.post--books .post-content > :first-child {
+.post.post--grid .post-content > :first-child {
   margin-top: 0;
 }
 
-/* A cover: 172×258 in the comp — 2:3, cropped to fill whatever the
-   scan's own proportions are. The doubled .post outranks Ghost's own
-   card stylesheet (cards.min.css, loaded after this file), which puts
-   a top margin on every image card that follows another. */
-.post.post--books .post-content > .kg-image-card {
-  grid-column: auto;
-  margin: 0;
+/* "See also" (437-28) — a bulleted list in the editor becomes one
+   row of label-voice links (shared rule at the top) with the bullets
+   drawn between them; the paragraph right before it is its lead-in,
+   small and italic. The lead-in sits 10px under the intro (the row
+   gap alone) and the links straight under the lead-in. */
+.post--grid .post-content > p:has(+ ul) {
+  font-size: 14px;
+  font-style: italic;
+  line-height: 30.4px;
+  margin-top: 0;
 }
 
-.post--books .kg-image-card a {
+.post.post--grid .post-content > ul {
+  list-style: none;
+  line-height: 24px;
+  margin: -10px 0 54px;   /* the tiles start 64px under the links */
+  padding: 0;
+}
+
+/* inline-block: each link stays in one piece with the bullet after
+   it, and the row can still wrap between links on a phone. */
+.post.post--grid .post-content > ul > li {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+}
+
+.post.post--grid .post-content > ul > li:not(:last-child)::after {
+  content: "\2022";
+  margin: 0 0.3em;   /* a word space each side, as typed in the comp */
+}
+
+/* No underline at rest — zen.js then gives them the sliding hairline. */
+.post--grid .post-content > ul a {
+  text-decoration: none;
+}
+
+/* When tiles follow the intro directly (no links, no year label),
+   the first row sits the same 64px below it. */
+.post--grid .post-content > p:has(+ .kg-image-card) {
+  margin-bottom: 54px;
+}
+
+/* A tile: 172×258 in the comps — 2:3, cropped to fill whatever the
+   image's own proportions are. The doubled .post outranks Ghost's own
+   card stylesheet (cards.min.css, loaded after this file), which puts
+   a top margin on every image card that follows another. */
+.post.post--grid .post-content > .kg-image-card {
+  grid-column: auto;
+  margin: 0;
+  position: relative;
+  container-type: inline-size;   /* the hover title scales with the tile */
+}
+
+.post--grid .kg-image-card a {
   display: block;
 }
 
-.post--books .kg-image-card img {
+.post--grid .kg-image-card img {
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
 }
 
+/* A tile's caption is its title, shown on hover (437-28, "Item Color
+   Card HOVER"): the tile turns #333 with the caption in Bebas 36/36,
+   20px in from the sides. Sizes are in cqw (hundredths of the tile's
+   width; the px line before each is for browsers without them) so the
+   title keeps its proportion when the tiles are narrower than the
+   comp's 172. Centered, plus the comp's 4px drop (8px of top padding).
+   pointer-events: none lets the click through to the image's link
+   underneath. Touch screens have no hover: the caption stays hidden
+   there (still read by screen readers) and a tap follows the link. */
+.post.post--grid .post-content .kg-image-card figcaption {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  margin: 0;
+  padding: 8px 20px 0;
+  padding: 4.65cqw 11.63cqw 0;
+  background: #333;
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 36px;
+  font-size: 20.93cqw;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+@media (hover: hover) {
+  .post.post--grid .post-content .kg-image-card:hover figcaption {
+    opacity: 1;
+  }
+}
+
+/* Keyboard: the title shows while the tile's link has focus. */
+.post.post--grid .post-content .kg-image-card a:focus-visible + figcaption {
+  opacity: 1;
+}
+
 /* Tablet: four across. Phone: three, in the text column so the
    page keeps the site's phone margins. */
 @media (max-width: 899px) {
-  .post--books .post-content {
+  .post--grid .post-content {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 599px) {
-  .post--books .post-body-col {
+  .post--grid .post-body-col {
     width: var(--col);
   }
 
-  .post--books .post-content {
+  .post--grid .post-content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .post.post--books .post-content > p + h2,
-  .post.post--books .post-content > p + h3 {
+  .post.post--grid .post-content > p + h2,
+  .post.post--grid .post-content > p + h3 {
     margin-top: 54px;
   }
 }

@@ -1,0 +1,11 @@
+{{!< default}}
+
+{{!-- The Favorite Things page (Figma jamesreeves.co 437-28) — the
+     Ghost page whose slug is `favorites`. The public URL /favorites/
+     is a routes.yaml route that renders channel-favorites.hbs, which
+     pulls this same page in; this template is what Ghost uses for the
+     page's editor preview, so the preview shows the grid too. --}}
+
+{{#post}}
+  {{> "grid-page" showTitle=@page.show_title_and_feature_image}}
+{{/post}}

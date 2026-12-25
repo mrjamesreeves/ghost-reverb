@@ -1,16 +1,29 @@
 {{!< default}}
 
-{{!-- /favorites/ — opens on a RANDOM post: shuffle.hbs hands off to
-     one, and the latest post renders as the no-JS fallback. 3-column
-     numbered list subnav below. Literal tag filter — {{#get}} can't
+{{!-- /favorites/ — the Favorite Things grid (Figma jamesreeves.co
+     437-28): the Ghost PAGE whose slug is `favorites`, written in the
+     editor and laid out by partials/grid-page.hbs. The route stays in
+     routes.yaml (so the tag's /tag/favorites/ still 301s here), and
+     this template pulls the page in — nothing to upload in Labs.
+
+     Until that page is published (or if it is ever unpublished) the
+     section falls back to how it worked before: a RANDOM favorites
+     post via shuffle.hbs, the latest as the no-JS fallback, and the
+     3-column numbered list below. Literal filters — {{#get}} can't
      interpolate. --}}
 
 {{#contentFor "title"}}Favorite Things — {{@site.title}}{{/contentFor}}
 
-{{#get "posts" filter="tag:favorites" limit="all" order="published_at desc" include="tags"}}
-  {{> "shuffle"}}
-  {{#foreach posts limit="1"}}
-    {{> "post-view"}}
+{{#get "pages" filter="slug:favorites" limit="1"}}
+  {{#foreach pages}}
+    {{> "grid-page" showTitle=true}}
+  {{else}}
+    {{#get "posts" filter="tag:favorites" limit="all" order="published_at desc" include="tags"}}
+      {{> "shuffle"}}
+      {{#foreach posts limit="1"}}
+        {{> "post-view"}}
+      {{/foreach}}
+      {{> "subnav-list" sectionTitle="Favorite Things" sectionUrl="/favorites/"}}
+    {{/get}}
   {{/foreach}}
-  {{> "subnav-list" sectionTitle="Favorite Things" sectionUrl="/favorites/"}}
 {{/get}}

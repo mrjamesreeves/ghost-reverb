@@ -1,0 +1,26 @@
+{{!-- A "grid page": a page written in the Ghost editor as a flat run
+     that the GRID PAGES block in zen.css lays out as a five-across
+     grid of 2:3 tiles (Good Books 427-2, Favorite Things 437-28).
+     Expects a page context; pass showTitle=true to print the title.
+
+     What each thing in the editor becomes:
+       - paragraphs      → the intro, at the body measure
+       - a bulleted list → the "see also" row of links (the paragraph
+                           right before it is its small italic lead-in)
+       - an H2 or H3     → a label over the tiles that follow (a year)
+       - each image card → one tile, cropped to 2:3. The link set on
+                           the image is the tile's link; its caption,
+                           if it has one, is the title shown on hover.
+
+     No feature image: one set in Ghost admin is only the page's
+     social-share card. --}}
+<article class="post post--page post--grid" data-slug="{{slug}}">
+  <div class="post-body-col">
+    {{#if showTitle}}
+      <h1 class="post-title">{{title}}</h1>
+    {{/if}}
+    <div class="post-content">
+      {{content}}
+    </div>
+  </div>
+</article>
