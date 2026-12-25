@@ -22,5 +22,20 @@
     <div class="post-content">
       {{content}}
     </div>
+    {{!-- The editor tags every image as if it were shown 720px wide
+         (`sizes`), so the browser would fetch a 1600px file for a
+         172px tile. Say how wide it really is before the lazy images
+         start loading — inline, right after them, for that reason.
+         A tile is at most 172×258 and the image covers it, so a
+         landscape picture is shown wider than the tile: 258 × its
+         proportions. --}}
+    <script>
+      document.currentScript.previousElementSibling
+        .querySelectorAll('.kg-image-card img[srcset]')
+        .forEach(function (img) {
+          var w = +img.getAttribute('width'), h = +img.getAttribute('height');
+          img.sizes = (w && h ? Math.max(172, Math.ceil(258 * w / h)) : 172) + 'px';
+        });
+    </script>
   </div>
 </article>
