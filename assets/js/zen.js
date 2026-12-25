@@ -11,8 +11,8 @@
  * 4. Subnav            — marks the entry matching the current URL
  *    (or the first entry on channel pages) and wires the meta-line
  *    prev/next arrows from its neighbors. (Art Diary, Dreams and
- *    Favorite Things never stay on their channel URL — the inline
- *    script in partials/shuffle.hbs hands off to a random post.)
+ *    Favorite Things have no subnav on their section URL — those are
+ *    grids; their posts carry it.)
  * 5. Marginalia        — on MR posts, clones the Download/Podcast
  *    anchors out of the post's first h4 into the right rail, adds a
  *    Tracklist anchor when the post has an <ol>, and fades the rail
@@ -21,6 +21,10 @@
  *    runs black with an underline (.is-active).
  * 7. About page        — folds the /instructions/ post's content into
  *    the [data-instructions] marker placed in the About editor.
+ * 8. Auto hairline     — text links with no underline get the sliding
+ *    hairline on hover.
+ * 9. Grid tile titles  — a hover title too long for its tile steps
+ *    down in size until it fits.
  */
 
 (function () {
@@ -489,6 +493,53 @@
       if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') return;
       a.classList.add('u-slide');
     });
+  })();
+
+  // ---- 9. Grid tile titles -------------------------------------------------
+  // A grid tile's hover title is set at the comp's size (Bebas at
+  // 20.93cqw = 36px on a 172px tile; zen.css). A long title would run
+  // past the tile and be clipped, or break mid-word — so each one
+  // that doesn't fit steps down until it does. Sizes stay in cqw, so
+  // a fit found at one width holds at every width. Without this (no
+  // JS, no container units) the title is simply clipped by the tile.
+
+  (function gridTitles() {
+    var caps = document.querySelectorAll('.post--grid .kg-image-card figcaption');
+    if (!caps.length) return;
+    if (!window.CSS || !CSS.supports || !CSS.supports('font-size', '1cqw')) return;
+
+    var FULL = 20.93, MIN = 10, STEP = 1;   // cqw
+
+    function fits(cap) {
+      var cs = getComputedStyle(cap);
+      // Room: the side padding's worth of air above and below too.
+      var roomY = cap.clientHeight - 2 * parseFloat(cs.paddingLeft);
+      var range = document.createRange();
+      range.selectNodeContents(cap);
+      var height = range.getBoundingClientRect().height;
+      if (height > roomY + 0.5) return false;
+      // A word broken mid-way: with breaking switched off the title
+      // would take fewer lines. (Asking the browser, not measuring
+      // widths — a word a fraction too wide still breaks.)
+      cap.style.overflowWrap = 'normal';
+      var unbroken = range.getBoundingClientRect().height;
+      cap.style.overflowWrap = '';
+      return height <= unbroken + 1;
+    }
+
+    function fit() {
+      caps.forEach(function (cap) {
+        var size = FULL;
+        while (size > MIN && !fits(cap)) {
+          size -= STEP;
+          cap.style.fontSize = size + 'cqw';
+        }
+      });
+    }
+
+    // After the fonts: the fit depends on Bebas's real widths.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    else fit();
   })();
 
 })();

@@ -971,6 +971,16 @@ line-height: 1.2 !important;
   opacity: 1;
 }
 
+/* A post with no feature image (section grids, partials/grid-tag.hbs):
+   the tile holds its shape and shows its title all the time. */
+.post--grid .kg-image-card.is-imageless a {
+  aspect-ratio: 2 / 3;
+}
+
+.post.post--grid .post-content .kg-image-card.is-imageless figcaption {
+  opacity: 1;
+}
+
 /* Tablet: four across. Phone: three, in the text column so the
    page keeps the site's phone margins. */
 @media (max-width: 899px) {

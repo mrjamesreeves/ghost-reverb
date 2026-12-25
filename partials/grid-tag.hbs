@@ -1,0 +1,44 @@
+{{!-- A section's landing page as a grid: one 2:3 tile per post, made
+     from the post's feature image and linked to the post, with the
+     post's title as the hover title. Nothing to maintain — publish a
+     post with the section's tag and a feature image and it appears
+     here, newest first.
+
+     Expects `posts` in scope (the channel's {{#get}}) and:
+       sectionTitle  the page title ("Dreams")
+       intro         optional — the tag's description from Ghost admin
+                     (Tags → the tag → Description); prints as the
+                     intro paragraph when it's filled in.
+
+     The tiles are written as the Ghost editor writes a captioned,
+     linked image card (figure.kg-image-card > a > img + figcaption)
+     ON PURPOSE: the GRID PAGES block in zen.css lays those out, so
+     these pages and the hand-made grid pages (partials/grid-page.hbs)
+     are one layout with one set of rules.
+
+     A landscape feature image is cropped to the tile's height, so it
+     needs about 2.25× the tile's width in pixels — hence the sizes. --}}
+<article class="post post--page post--grid">
+  <div class="post-body-col">
+    <h1 class="post-title">{{sectionTitle}}</h1>
+    <div class="post-content">
+      {{#if intro}}
+        <p>{{intro}}</p>
+      {{/if}}
+      {{#foreach posts}}
+        <figure class="kg-card kg-image-card kg-card-hascaption{{#unless feature_image}} is-imageless{{/unless}}">
+          <a href="{{url}}" aria-label="{{title}}">
+            {{#if feature_image}}
+              <img class="kg-image"
+                src="{{img_url feature_image size="s"}}"
+                srcset="{{img_url feature_image size="xs"}} 300w, {{img_url feature_image size="s"}} 600w, {{img_url feature_image size="m"}} 800w"
+                sizes="(max-width: 599px) 230px, 400px"
+                alt="" loading="lazy">
+            {{/if}}
+          </a>
+          <figcaption aria-hidden="true">{{title}}</figcaption>
+        </figure>
+      {{/foreach}}
+    </div>
+  </div>
+</article>
