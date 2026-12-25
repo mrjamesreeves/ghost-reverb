@@ -125,23 +125,43 @@
 
   // ---- 4. Subnav: current entry + prev/next arrows -------------------------
   // Every post page (and channel page) ends with its section's full
-  // index — the 3-column list, the tile grid (Dreams, Art Diary),
-  // or the MR cover grid. All entries carry data-slug, newest-first.
+  // index — the 3-column list, the tile grid (Dreams, Art Diary,
+  // Favorite Things), or the MR cover grid. Entries carry data-slug,
+  // newest-first.
 
   (function subnav() {
     var entries = Array.from(document.querySelectorAll(
       '.subnav-list a[data-slug], .subnav-tiles a[data-slug], .mr-grid a[data-slug]'
     ));
+
+    // Favorite Things posts: the tiles are the Favorites page's own
+    // image cards (partials/subnav-page-tiles.hbs) — no data-slug, and
+    // some link off-site. Only the same-site ones are entries. The
+    // editor's `sizes` assumes a full-width image; these are ~100px.
+    var pageTiles = document.querySelector('.subnav-tiles--page');
+    if (pageTiles) {
+      var site = window.location.hostname.replace(/^www\./, '');
+      entries = Array.from(pageTiles.querySelectorAll('.kg-image-card a[href]'))
+        .filter(function (a) { return a.hostname.replace(/^www\./, '') === site; });
+      pageTiles.querySelectorAll('img[srcset]').forEach(function (img) {
+        img.sizes = '110px';
+      });
+    }
     if (!entries.length) return;
 
     // Current = the entry whose pathname matches the page URL.
     // Channel pages (/radio/ etc.) match nothing — they show the
-    // latest post, i.e. the first entry.
+    // latest post, i.e. the first entry. A favorites post that has no
+    // tile on the Favorites page matches nothing either: no current
+    // tile, no arrows.
     var here = window.location.pathname.replace(/\/+$/, '');
     var idx = entries.findIndex(function (a) {
       return new URL(a.href).pathname.replace(/\/+$/, '') === here;
     });
-    if (idx === -1) idx = 0;
+    if (idx === -1) {
+      if (pageTiles) return;
+      idx = 0;
+    }
 
     var current = entries[idx];
     current.classList.add('is-current');
@@ -532,7 +552,7 @@
 
   (function gridTitles() {
     var caps = document.querySelectorAll(
-      '.post--grid .kg-image-card figcaption, .subnav-tile-title'
+      '.post--grid .kg-image-card figcaption, .subnav-tiles--page .kg-image-card figcaption, .subnav-tile-title'
     );
     if (!caps.length) return;
     if (!window.CSS || !CSS.supports || !CSS.supports('font-size', '1cqw')) return;

@@ -4,7 +4,8 @@
 
      Renders the post (post-view picks the MR or standard variant),
      then the section's subnav — MR cover grid, the 9-across tile
-     grid (Dreams, Art Diary), or the 3-column numbered list. zen.js wires the meta-line
+     grid (Dreams, Art Diary; Favorite Things from its grid page), or
+     the 3-column numbered list. zen.js wires the meta-line
      prev/next arrows from the subnav's entries.
 
      TWO HARD RULES learned the slow way:
@@ -36,8 +37,16 @@
       {{> "subnav-tiles" sectionTitle="Art Diary"}}
     {{/get}}
   {{else}}{{#has tag="favorites"}}
-    {{#get "posts" filter="tag:favorites" limit="all" order="published_at desc"}}
-      {{> "subnav-list" sectionTitle="Favorite Things" sectionUrl="/favorites/"}}
+    {{!-- The Favorite Things grid page's own tiles; the numbered
+         list only if that page is ever unpublished. --}}
+    {{#get "pages" filter="slug:favorites" limit="1"}}
+      {{#foreach pages}}
+        {{> "subnav-page-tiles" sectionTitle="Favorite Things"}}
+      {{else}}
+        {{#get "posts" filter="tag:favorites" limit="all" order="published_at desc"}}
+          {{> "subnav-list" sectionTitle="Favorite Things" sectionUrl="/favorites/"}}
+        {{/get}}
+      {{/foreach}}
     {{/get}}
   {{else}}{{#has tag="Public Works"}}
     {{#get "posts" filter="tag:public-works" limit="all" order="published_at desc"}}

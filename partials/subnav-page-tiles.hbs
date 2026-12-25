@@ -1,0 +1,20 @@
+{{!-- Bottom-of-page subnav for Favorite Things posts: the Favorite
+     Things grid itself, at index size. Expects a PAGE context (the
+     Ghost page with slug `favorites`, fetched by post.hbs) and prints
+     its {{content}} — the same flat run the editor produces for
+     /favorites/ (see partials/grid-page.hbs). zen.css shows only the
+     image cards, nine across like partials/subnav-tiles.hbs; the
+     intro, "see also" row and year labels are hidden here.
+
+     So the tiles, their order, their photos and their titles are
+     whatever the Favorites page holds — nothing to maintain twice.
+     Tiles that link off-site stay tiles; zen.js takes only the
+     same-site ones as entries (current post, prev/next arrows) and
+     narrows the editor's `sizes` so a 91px tile doesn't fetch a
+     full-width image. sectionTitle names the landmark. --}}
+
+<nav class="subnav" aria-label="More in {{sectionTitle}}">
+  <div class="subnav-tiles subnav-tiles--page">
+    {{content}}
+  </div>
+</nav>

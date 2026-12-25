@@ -944,6 +944,7 @@ line-height: 1.2 !important;
    underneath. Touch screens have no hover: the caption stays hidden
    there (still read by screen readers) and a tap follows the link. */
 .post.post--grid .post-content .kg-image-card figcaption,
+.subnav-tiles--page .kg-image-card figcaption,
 .subnav-tile-title {
   position: absolute;
   inset: 0;
@@ -1120,6 +1121,43 @@ line-height: 1.2 !important;
 .subnav-tile:focus-visible .subnav-tile-title,
 .subnav-tile.is-current .subnav-tile-title,
 .subnav-tile.is-imageless .subnav-tile-title {
+  opacity: 1;
+}
+
+/* Favorite Things posts (partials/subnav-page-tiles.hbs): the grid is
+   the Favorites PAGE's own content, so the tiles are the editor's
+   image cards. Only the cards show — the page's intro, "see also"
+   row and year labels are dropped here. The four-class selector
+   outranks Ghost's cards.min.css (loaded after this file), which
+   puts a top margin on an image card that follows a captionless one. */
+.subnav-tiles--page > :not(.kg-image-card) {
+  display: none;
+}
+
+.subnav .subnav-tiles.subnav-tiles--page > .kg-image-card {
+  margin: 0;
+  position: relative;
+  container-type: inline-size;
+}
+
+.subnav-tiles--page .kg-image-card a {
+  display: block;
+}
+
+.subnav-tiles--page .kg-image-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .subnav-tiles--page .kg-image-card:hover figcaption {
+    opacity: 1;
+  }
+}
+
+.subnav-tiles--page .kg-image-card a:focus-visible + figcaption,
+.subnav-tiles--page .kg-image-card a.is-current + figcaption {
   opacity: 1;
 }
 
