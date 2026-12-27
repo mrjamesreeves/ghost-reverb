@@ -67,6 +67,7 @@ body {
 .post.post--grid .post-content > h2,
 .post.post--grid .post-content > h3,
 .post.post--grid .post-content > ul,
+.tag-heavy-rotation .post-content > ul,
 blockquote strong,
 .subnav-title,
 .subnav-list .archive-num,
@@ -2275,6 +2276,43 @@ line-height: 1.2 !important;
   line-height: 1.4;
   letter-spacing: 0;
   margin: 0;
+}
+
+/* "See also" at the foot of a Rotation post, in the Good Books voice
+   (GRID PAGES, 437-28): a "See also:" paragraph + a bulleted list in
+   the editor become a small italic lead-in over one row of label
+   links with the bullets drawn between them. The list is the only
+   one in these posts. */
+.tag-heavy-rotation .post-content > p:has(+ ul) {
+  font-size: 14px;
+  font-style: italic;
+  line-height: 30.4px;
+  margin: 100px 0 0;   /* the gap between entries */
+}
+
+.tag-heavy-rotation .post-content > ul {
+  list-style: none;
+  line-height: 24px;
+  margin: 0 0 22px;   /* a body paragraph's tail (1.15em of 19px), so
+                         the date line below stays where it was */
+  padding: 0;
+}
+
+.tag-heavy-rotation .post-content > ul > li {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-heavy-rotation .post-content > ul > li:not(:last-child)::after {
+  content: "\2022";
+  margin: 0 0.3em;
+}
+
+.tag-heavy-rotation .post-content > ul a {
+  text-decoration: none;
 }
 
     .tag-heavy-rotation .kg-image-card { margin-top: 40px;   width: 50%; margin-bottom: 20px; }
