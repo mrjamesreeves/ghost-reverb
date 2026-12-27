@@ -31,11 +31,11 @@
     {{/get}}
   {{else}}{{#has tag="Dreams"}}
     {{#get "posts" filter="tag:dreams" limit="all" order="published_at desc"}}
-      {{> "subnav-tiles" sectionTitle="Dreams"}}
+      {{> "subnav-tiles" sectionTitle="Dreams" sectionUrl="/dreams/"}}
     {{/get}}
   {{else}}{{#has tag="Art"}}
     {{#get "posts" filter="tag:art-diary" limit="all" order="published_at desc"}}
-      {{> "subnav-tiles" sectionTitle="Art Diary"}}
+      {{> "subnav-tiles" sectionTitle="Art Diary" sectionUrl="/art-diary/"}}
     {{/get}}
   {{else}}{{#has tag="Rotation"}}
     {{!-- Yearly Rotation posts (tagged Rotation AND Favorites — this
@@ -44,7 +44,7 @@
          only if that page is ever unpublished. --}}
     {{#get "pages" filter="slug:rotation" limit="1"}}
       {{#foreach pages}}
-        {{> "subnav-page-tiles" sectionTitle="Heavy Rotation" years=true}}
+        {{> "subnav-page-tiles" sectionTitle="Heavy Rotation" sectionUrl="/rotation/" years=true}}
       {{else}}
         {{#get "posts" filter="tag:heavy-rotation" limit="all" order="published_at desc"}}
           {{> "subnav-list" sectionTitle="Heavy Rotation" sectionUrl="/rotation/"}}
@@ -56,7 +56,7 @@
          list only if that page is ever unpublished. --}}
     {{#get "pages" filter="slug:favorites" limit="1"}}
       {{#foreach pages}}
-        {{> "subnav-page-tiles" sectionTitle="Favorite Things"}}
+        {{> "subnav-page-tiles" sectionTitle="Favorite Things" sectionUrl="/favorites/"}}
       {{else}}
         {{#get "posts" filter="tag:favorites" limit="all" order="published_at desc"}}
           {{> "subnav-list" sectionTitle="Favorite Things" sectionUrl="/favorites/"}}

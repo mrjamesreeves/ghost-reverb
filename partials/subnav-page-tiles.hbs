@@ -11,7 +11,8 @@
      Tiles that link off-site stay tiles; zen.js takes only the
      same-site ones as entries (current post, prev/next arrows) and
      narrows the editor's `sizes` so a 91px tile doesn't fetch a
-     full-width image. sectionTitle names the landmark.
+     full-width image. sectionTitle / sectionUrl are the label over
+     the tiles and the landing page it links to (Figma 448-363).
 
      Pass years=true for the yearly Rotation posts, with the Rotation
      page (slug `rotation`) as the context: its square year tiles,
@@ -20,6 +21,7 @@
      every year). --}}
 
 <nav class="subnav" aria-label="More in {{sectionTitle}}">
+  <a class="subnav-title" href="{{@site.url}}{{sectionUrl}}">{{sectionTitle}}</a>
   <div class="subnav-tiles subnav-tiles--page{{#if years}} subnav-tiles--years{{/if}}">
     {{content}}
   </div>

@@ -1019,13 +1019,16 @@ line-height: 1.2 !important;
 /* ==========================================================================
    SUBNAV — the section's full index at the bottom of every post and
    channel page (per Figma 285-612 / 280-72): a Franklin section-title
-   link with a short rule, then the 3-column numbered list. Dreams
-   and Art Diary have no title link: their index is a grid of tiles.
+   link, then the 3-column numbered list or — Dreams, Art Diary,
+   Favorite Things, Rotation — a grid of tiles. It starts 100px under
+   the post's meta line (Figma 448-363, 2026-12-27): the margin
+   collapses with the article's own 96px, so the larger one is the
+   gap.
    ========================================================================== */
 
 .subnav {
   width: min(var(--img-max), 92vw);
-  margin: 90px auto 0;
+  margin: 100px auto 0;
 }
 
 /* Notes: the list spans the footer's width instead of the hero's —
@@ -1035,12 +1038,22 @@ line-height: 1.2 !important;
 }
 
 /* Same voice as the wordmark (label voice). */
+/* A block the width of its text: as an inline-block it sat in a line
+   box of the body's 30.4px leading, which pushed it 7.5px down from
+   the top of the nav. */
 .subnav-title {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   line-height: 24px;
   color: var(--ink);
   text-decoration: none;
   margin-bottom: 10px;   /* Figma 411-3718: list 36px under the title's top */
+}
+
+/* Over a tile grid (448-363): the 24px label, 10px, then the tiles.
+   The link carries 2px of padding for its hover hairline, hence 8. */
+.subnav-title:has(+ .subnav-tiles) {
+  margin-bottom: 8px;
 }
 
 /* Enumerated list (Dreams, Favorites, Public Works, Notes) — per

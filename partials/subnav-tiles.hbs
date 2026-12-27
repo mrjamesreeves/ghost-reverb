@@ -6,15 +6,17 @@
      on the current entry, in the same #333 card as the big grid
      (shared rule in zen.css; zen.js section 9 fits long titles).
 
-     Expects `posts` in scope and a sectionTitle param (used only for
-     the landmark's name — the drawn mockup has no heading over the
-     tiles). Entries carry data-slug, newest first: zen.js marks
+     Expects `posts` in scope and sectionTitle / sectionUrl params:
+     the section's name sits over the tiles as a label linking to its
+     landing page (Figma jamesreeves.co 448-363, 2026-12-27 — the
+     first mockup had none). Entries carry data-slug, newest first: zen.js marks
      .is-current and wires the meta-line prev/next arrows from them.
 
      sizes: a tile is ~91px on desktop, ~110px on a tablet (6 across)
      and ~80px on a phone (4 across). --}}
 
 <nav class="subnav" aria-label="More in {{sectionTitle}}">
+  <a class="subnav-title" href="{{@site.url}}{{sectionUrl}}">{{sectionTitle}}</a>
   <div class="subnav-tiles">
     {{#foreach posts}}
       <a class="subnav-tile{{#unless feature_image}} is-imageless{{/unless}}" href="{{url}}" data-slug="{{slug}}" aria-label="{{title}}">
