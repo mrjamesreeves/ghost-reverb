@@ -4,8 +4,9 @@
 
      Renders the post (post-view picks the MR or standard variant),
      then the section's subnav — MR cover grid, the 9-across tile
-     grid (Dreams, Art Diary; Favorite Things from its grid page), or
-     the 3-column numbered list. zen.js wires the meta-line
+     grid (Dreams, Art Diary; Favorite Things from its grid page), the
+     year tiles (Rotation posts, from the Rotation page), or the
+     3-column numbered list. zen.js wires the meta-line
      prev/next arrows from the subnav's entries.
 
      TWO HARD RULES learned the slow way:
@@ -36,6 +37,20 @@
     {{#get "posts" filter="tag:art-diary" limit="all" order="published_at desc"}}
       {{> "subnav-tiles" sectionTitle="Art Diary"}}
     {{/get}}
+  {{else}}{{#has tag="Rotation"}}
+    {{!-- Yearly Rotation posts (tagged Rotation AND Favorites — this
+         test has to come first): the Rotation page's year tiles,
+         five across, minus the year being read. The numbered list
+         only if that page is ever unpublished. --}}
+    {{#get "pages" filter="slug:rotation" limit="1"}}
+      {{#foreach pages}}
+        {{> "subnav-page-tiles" sectionTitle="Heavy Rotation" years=true}}
+      {{else}}
+        {{#get "posts" filter="tag:heavy-rotation" limit="all" order="published_at desc"}}
+          {{> "subnav-list" sectionTitle="Heavy Rotation" sectionUrl="/rotation/"}}
+        {{/get}}
+      {{/foreach}}
+    {{/get}}
   {{else}}{{#has tag="favorites"}}
     {{!-- The Favorite Things grid page's own tiles; the numbered
          list only if that page is ever unpublished. --}}
@@ -56,6 +71,6 @@
     {{!-- Design posts are unlisted — no subnav. --}}
   {{else}}
     {{> "subnav-notebook"}}
-  {{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}
+  {{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}
 
 {{/post}}

@@ -139,13 +139,16 @@
     // image cards (partials/subnav-page-tiles.hbs) — no data-slug, and
     // some link off-site. Only the same-site ones are entries. The
     // editor's `sizes` assumes a full-width image; these are ~100px.
+    // Yearly Rotation posts get the Rotation page's year tiles the
+    // same way, five across (172px); zen.css hides the current one.
     var pageTiles = document.querySelector('.subnav-tiles--page');
     if (pageTiles) {
       var site = window.location.hostname.replace(/^www\./, '');
       entries = Array.from(pageTiles.querySelectorAll('.kg-image-card a[href]'))
         .filter(function (a) { return a.hostname.replace(/^www\./, '') === site; });
+      var tileSizes = pageTiles.classList.contains('subnav-tiles--years') ? '172px' : '110px';
       pageTiles.querySelectorAll('img[srcset]').forEach(function (img) {
-        img.sizes = '110px';
+        img.sizes = tileSizes;
       });
     }
     if (!entries.length) return;

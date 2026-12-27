@@ -1139,6 +1139,7 @@ line-height: 1.2 !important;
 
 .subnav .subnav-tiles.subnav-tiles--page > .kg-image-card {
   margin: 0;
+  width: auto;   /* a post's own image-card width (Rotation posts: 50%) stops at the post */
   position: relative;
   container-type: inline-size;
 }
@@ -1162,6 +1163,34 @@ line-height: 1.2 !important;
 .subnav-tiles--page .kg-image-card a:focus-visible + figcaption,
 .subnav-tiles--page .kg-image-card a.is-current + figcaption {
   opacity: 1;
+}
+
+/* Yearly Rotation posts (subnav-page-tiles.hbs with years=true): the
+   Rotation PAGE's year tiles — each a 3×3 of covers exported as one
+   square image — five across (172px, a Good Books tile's width), the
+   same 10px apart. The year being read is left out: zen.js marks its
+   link current and the tile is hidden, so a post shows the other
+   years only (the arrows still step through all of them). Four
+   across on a tablet, three on a phone. After the rules above on
+   purpose: same specificity, so order decides. */
+.subnav-tiles--years {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.subnav-tiles--years .kg-image-card img {
+  aspect-ratio: 1;
+}
+
+.subnav-tiles--years > .kg-image-card:has(a.is-current) {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .subnav-tiles--years { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .subnav-tiles--years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ==========================================================================
