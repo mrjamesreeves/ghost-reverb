@@ -19,8 +19,9 @@
  *    out on scroll-down / back in on scroll-up.
  * 6. Nav active state  — the top nav link for the current section
  *    runs black with an underline (.is-active).
- * 7. About page        — folds the /instructions/ post's content into
- *    the [data-instructions] marker placed in the About editor.
+ * 7. About page        — drops blank spacer headings/paragraphs, then
+ *    folds the /instructions/ post's content into the
+ *    [data-instructions] marker placed in the About editor.
  * 8. Auto hairline     — text links with no underline get the sliding
  *    hairline on hover.
  * 8b. Section-grid intro — blank lines in a tag's Description become
@@ -486,6 +487,16 @@
   // simply unhides in place, after the page content.
 
   (function aboutInstructions() {
+    // Blank headings and paragraphs typed as spacers are dropped, so
+    // the About block's sibling spacing in zen.css (image → heading,
+    // quotes → next section) sees each section's real neighbours.
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.page-about .post-content > *'),
+      function (el) {
+        if (/^(H[2-6]|P)$/.test(el.tagName) && !el.firstChild) el.remove();
+      }
+    );
+
     var block = document.getElementById('aboutInstructions');
     if (!block) return;
     var marker = document.querySelector('[data-instructions]');
