@@ -1,0 +1,12 @@
+{{!< default}}
+
+{{!-- /rotation/ — "Heavy Rotation" (Figma jamesreeves.co 516-938).
+     Ghost picks this template for the page whose slug is `rotation`.
+     Everything is written in the Ghost editor; partials/grid-page.hbs
+     says what each piece becomes. To add a year: one image card — the
+     year's 3×3 exported as a single square image — with that year's
+     post set as the image's link. --}}
+
+{{#post}}
+  {{> "grid-page" showTitle=@page.show_title_and_feature_image years=true}}
+{{/post}}

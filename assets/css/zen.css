@@ -974,6 +974,47 @@ line-height: 1.2 !important;
   }
 }
 
+/* Year tiles (/rotation/, Figma 516-938; grid-page.hbs with
+   years=true): the same page, but each tile is a whole year — a 3×3 of
+   covers exported as one square image — three across, 30px apart.
+   After the breakpoints above on purpose: same specificity, so order
+   decides. The row gap stays 10px, which the intro's spacing is built
+   on; each tile carries the other 20px itself, and the element before
+   the first row gives 20px back so it still starts 64px down. */
+.post--grid-years .post-content {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 30px;
+}
+
+.post.post--grid-years .post-content > .kg-image-card {
+  margin-top: 20px;
+}
+
+.post.post--grid-years .post-content > ul {
+  margin-bottom: 34px;
+}
+
+.post--grid-years .post-content > p:has(+ .kg-image-card) {
+  margin-bottom: 34px;
+}
+
+.post--grid-years .kg-image-card img {
+  aspect-ratio: 1;
+}
+
+/* Tablet: two across. Phone: one, the width of the text column. */
+@media (max-width: 899px) {
+  .post--grid-years .post-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .post--grid-years .post-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ==========================================================================
    SUBNAV — the section's full index at the bottom of every post and
    channel page (per Figma 285-612 / 280-72): a Franklin section-title
