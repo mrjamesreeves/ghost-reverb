@@ -2265,6 +2265,18 @@ line-height: 1.2 !important;
     margin: 0 !important;
     }
 
+/* Album line in the yearly Rotation posts: an H3 under each cover
+   ("Artist - Album"), with an H5 label/link line under it. The values
+   are James's from the inspector (2026-12-27); he typed 600, which the
+   kit resolves to its Bold, so it is written as 700. */
+.tag-heavy-rotation .post-content h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0;
+}
+
     .tag-heavy-rotation .kg-image-card { margin-top: 40px;   width: 50%; margin-bottom: 20px; }
 
     .post-content iframe[src*="bandcamp.com"] + figure {
