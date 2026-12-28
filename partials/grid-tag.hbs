@@ -16,9 +16,15 @@
      these pages and the hand-made grid pages (partials/grid-page.hbs)
      are one layout with one set of rules.
 
+       works         optional — Public Works (Figma 565-1343): three
+                     280×400 tiles across, and the hover card also
+                     carries the post's Excerpt as its venue lines
+                     (one line per line typed; a blank line starts
+                     the next venue — zen.js section 8c).
+
      A landscape feature image is cropped to the tile's height, so it
      needs about 2.25× the tile's width in pixels — hence the sizes. --}}
-<article class="post post--page post--grid">
+<article class="post post--page post--grid{{#if works}} post--grid-works{{/if}}">
   <div class="post-body-col">
     <h1 class="post-title">{{sectionTitle}}</h1>
     <div class="post-content">
@@ -31,12 +37,12 @@
             {{#if feature_image}}
               <img class="kg-image"
                 src="{{img_url feature_image size="s"}}"
-                srcset="{{img_url feature_image size="xs"}} 300w, {{img_url feature_image size="s"}} 600w, {{img_url feature_image size="m"}} 800w"
-                sizes="(max-width: 599px) 230px, 400px"
+                srcset="{{img_url feature_image size="xs"}} 300w, {{img_url feature_image size="s"}} 600w, {{img_url feature_image size="m"}} 800w, {{img_url feature_image size="l"}} 1200w"
+                sizes="{{#if ../works}}(max-width: 599px) 360px, (max-width: 899px) 730px, 600px{{else}}(max-width: 599px) 230px, 400px{{/if}}"
                 alt="" loading="lazy">
             {{/if}}
           </a>
-          <figcaption aria-hidden="true">{{title}}</figcaption>
+          <figcaption aria-hidden="true">{{title}}{{#if ../works}}{{#if custom_excerpt}}<span class="tile-venue">{{custom_excerpt}}</span>{{/if}}{{/if}}</figcaption>
         </figure>
       {{/foreach}}
     </div>

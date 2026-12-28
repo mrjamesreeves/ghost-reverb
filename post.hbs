@@ -5,8 +5,9 @@
      Renders the post (post-view picks the MR or standard variant),
      then the section's subnav — MR cover grid, the 9-across tile
      grid (Dreams, Art Diary; Favorite Things from its grid page), the
-     year tiles (Rotation posts, from the Rotation page), or the
-     3-column numbered list. zen.js wires the meta-line
+     year tiles (Rotation posts, from the Rotation page), the row of
+     five project tiles (Public Works), or the 3-column numbered list
+     (Notes). zen.js wires the meta-line
      prev/next arrows from the subnav's entries.
 
      TWO HARD RULES learned the slow way:
@@ -65,7 +66,7 @@
     {{/get}}
   {{else}}{{#has tag="Public Works"}}
     {{#get "posts" filter="tag:public-works" limit="all" order="published_at desc"}}
-      {{> "subnav-list" sectionTitle="Public Works" sectionUrl="/public-works/"}}
+      {{> "subnav-tiles" sectionTitle="Public Works" sectionUrl="/public-works/" works=true}}
     {{/get}}
   {{else}}{{#has tag="Design"}}
     {{!-- Design posts are unlisted — no subnav. --}}

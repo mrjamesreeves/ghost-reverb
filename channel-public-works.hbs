@@ -1,14 +1,15 @@
 {{!< default}}
 
-{{!-- /public-works/ — latest post as a full post; 3-column numbered
-     list subnav below. Literal tag filter — {{#get}} can't
-     interpolate. --}}
+{{!-- /public-works/ — the section as a grid (Figma jamesreeves.co
+     565-1343 / 567-1571): one tile per project, three across, from
+     its feature image (partials/grid-tag.hbs with works=true). The
+     hover card carries the title and the venue lines from the post's
+     Excerpt. The intro paragraph is the Public Works tag's
+     description in Ghost admin, if it has one. Literal tag filter —
+     {{#get}} can't interpolate. --}}
 
 {{#contentFor "title"}}Public Works — {{@site.title}}{{/contentFor}}
 
-{{#get "posts" filter="tag:public-works" limit="all" order="published_at desc" include="tags"}}
-  {{#foreach posts limit="1"}}
-    {{> "post-view"}}
-  {{/foreach}}
-  {{> "subnav-list" sectionTitle="Public Works" sectionUrl="/public-works/"}}
+{{#get "posts" filter="tag:public-works" limit="all" order="published_at desc"}}
+  {{> "grid-tag" sectionTitle="Public Works" intro=@root.tag.description works=true}}
 {{/get}}

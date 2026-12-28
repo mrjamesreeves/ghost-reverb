@@ -1016,6 +1016,92 @@ line-height: 1.2 !important;
   }
 }
 
+/* Project tiles (/public-works/, Figma 565-1343 / 567-1571;
+   grid-tag.hbs with works=true): three 280×400 tiles across, 30px
+   apart, the first row 80px under the intro. After the blocks above
+   on purpose, as the year tiles are: same specificity, order decides,
+   and the same 10px row gap + 20px on each tile. */
+.post--grid-works .post-content {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 30px;
+}
+
+.post.post--grid-works .post-content > .kg-image-card {
+  margin-top: 20px;
+}
+
+.post--grid-works .post-content > p:has(+ .kg-image-card) {
+  margin-bottom: 50px;
+}
+
+.post--grid-works .kg-image-card img,
+.post--grid-works .kg-image-card.is-imageless a {
+  aspect-ratio: 7 / 10;
+}
+
+/* The hover card (567-1571): title at the top left — Bebas 36 on the
+   280 tile — with the venue lines under it, 20px in all round. In cqw
+   of the tile, like every tile title, so the card keeps its
+   proportions on narrower tiles. No tracking on these titles — the
+   comp sets them tight. */
+.post.post--grid-works .post-content .kg-image-card figcaption {
+  align-content: start;
+  padding: 20px;
+  padding: 7.14cqw;
+  font-size: 36px;
+  font-size: 12.86cqw;
+  letter-spacing: 0;
+  --venue-size: 5cqw;       /* 14px */
+  --venue-gap: 5.36cqw;     /* 15px under the title */
+  --venue-block: 3.57cqw;   /* 10px between venues */
+}
+
+/* Venue lines — the post's Excerpt, as typed: a line per line, and a
+   blank line starts the next venue (zen.js section 8c makes each a
+   block of its own; until then pre-line shows the breaks). Shared by
+   the landing tiles and the row under a Public Works post. */
+.tile-venue {
+  display: block;
+  margin-top: var(--venue-gap);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: var(--venue-size);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: pre-line;
+}
+
+.tile-venue-block {
+  display: block;
+}
+
+.tile-venue-block + .tile-venue-block {
+  margin-top: var(--venue-block);
+}
+
+/* Tablet: two across. Phone: still two, on the phone grids' 10px. */
+@media (max-width: 899px) {
+  .post--grid-works .post-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .post--grid-works .post-content {
+    column-gap: 10px;
+  }
+
+  .post.post--grid-works .post-content > .kg-image-card {
+    margin-top: 0;
+  }
+
+  .post--grid-works .post-content > p:has(+ .kg-image-card) {
+    margin-bottom: 54px;
+  }
+}
+
 /* ==========================================================================
    SUBNAV — the section's full index at the bottom of every post and
    channel page (per Figma 285-612 / 280-72): a Franklin section-title
@@ -1204,6 +1290,43 @@ line-height: 1.2 !important;
 
 @media (max-width: 599px) {
   .subnav-tiles--years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Public Works posts (subnav-tiles.hbs with works=true, Figma
+   568-1685): the projects as one row of five 172×260 tiles, the same
+   10px apart. Four across on a tablet and two on a phone — the
+   current project's card is always showing, touch screens included,
+   so the tiles stay near the comp's size and its venue lines stay
+   readable. The title card is the landing
+   page's — title top left with the venue lines under it — at this
+   tile's sizes: Bebas 30, venue 13, 20px in. After the tile rules
+   above on purpose: same specificity, so order decides. */
+.subnav-tiles--works {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.subnav-tiles--works .subnav-tile {
+  aspect-ratio: 172 / 260;
+}
+
+.subnav-tiles--works .subnav-tile-title {
+  align-content: start;
+  padding: 20px;
+  padding: 11.63cqw;
+  font-size: 30px;
+  font-size: 17.44cqw;
+  letter-spacing: 0;
+  --venue-size: 7.56cqw;    /* 13px */
+  --venue-gap: 8.72cqw;     /* 15px */
+  --venue-block: 5.81cqw;   /* 10px */
+}
+
+@media (max-width: 899px) {
+  .subnav-tiles--works { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .subnav-tiles--works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ==========================================================================

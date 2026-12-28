@@ -127,8 +127,8 @@
   // ---- 4. Subnav: current entry + prev/next arrows -------------------------
   // Every post page (and channel page) ends with its section's full
   // index — the 3-column list, the tile grid (Dreams, Art Diary,
-  // Favorite Things), or the MR cover grid. Entries carry data-slug,
-  // newest-first.
+  // Favorite Things, Public Works), or the MR cover grid. Entries
+  // carry data-slug, newest-first.
 
   (function subnav() {
     var entries = Array.from(document.querySelectorAll(
@@ -554,6 +554,34 @@
       });
     });
   })();
+
+  // ---- 8c. Project tiles: venue lines --------------------------------------
+  // A Public Works tile's card shows the post's Excerpt under the
+  // title — one plain-text field: a line per line typed, and a blank
+  // line starts the next venue. Each venue becomes a block of its own
+  // so they sit the comp's 10px apart (without JS, zen.css's pre-line
+  // still shows the breaks, a little looser). Older excerpts were
+  // typed for the last theme: a literal <br> is dropped and a bullet
+  // between venues counts as a blank line.
+
+  document.querySelectorAll('.tile-venue').forEach(function (el) {
+    var blocks = el.textContent
+      .replace(/<br\s*\/?>/gi, '')
+      .split(/\n[ \t]*\n|\s*\u2022\s*/)
+      .map(function (block) {
+        return block.split('\n')
+          .map(function (line) { return line.trim(); })
+          .filter(Boolean).join('\n');
+      })
+      .filter(Boolean);
+    el.textContent = '';
+    blocks.forEach(function (text) {
+      var span = document.createElement('span');
+      span.className = 'tile-venue-block';
+      span.textContent = text;
+      el.appendChild(span);
+    });
+  });
 
   // ---- 9. Grid tile titles -------------------------------------------------
   // A tile's hover title (grid pages, section grids, and the tile
